@@ -18,11 +18,13 @@ export const en = {
 
   nav: {
     home: 'Home',
-    about: 'About',
+    about: 'About Us',
     sectors: 'Business Sectors',
+    businesses: 'Our Businesses',
+    allSectors: 'All business sectors',
     chairman: "Chairman's Message",
     insights: 'Insights',
-    contact: 'Contact',
+    contact: 'Contact Us',
     inquiry: 'Business Inquiry',
     identity: 'Corporate Identity',
     missionVision: 'Mission & Vision',
@@ -142,6 +144,39 @@ export const en = {
     ctaBody:
       'If you are exploring a business opportunity, partnership, or commercial relationship, we would welcome hearing from you.',
     ctaButton: 'Send a business inquiry',
+  },
+
+  /** Home page (editorial layout). */
+  landing: {
+    heroLead:
+      'A Philippine-based holding company being organized to pursue opportunities in energy and infrastructure, renewable energy, workforce services, trading, and real estate, guided by disciplined evaluation and long-term partnerships.',
+    heroCta: 'Learn More About Us',
+    sectorsLabel: 'Our businesses',
+    whatTitle: 'What Is RBLS HOLDINGS?',
+    whatBody:
+      'RBLS HOLDINGS is a Philippine-based holding company being organized to develop and hold interests in businesses across selected sectors. We focus on disciplined evaluation, responsible stewardship, and partnerships that create long-term value for the people and communities we work with.',
+    whatLink: 'About RBLS HOLDINGS',
+    chairmanTitle: 'Message from the Chairman',
+    chairmanExcerpt:
+      'We are organizing RBLS HOLDINGS around a simple conviction: enduring value is built patiently, through discipline, respect for the law, and partners who share the same standards.',
+    chairmanLink: 'Read the full message',
+    identityTitle: 'Our Identity',
+    identityBody: 'A holding company guided by integrity, partnership, and long-term thinking.',
+    identityValues: ['Integrity', 'Partnership', 'Growth', 'People', 'Sustainability'],
+    identityLink: 'Our Corporate Identity',
+    mvTitle: 'Our Mission & Vision',
+    mvNote: 'Proposed statements, subject to approval.',
+    blogTitle: 'Latest Insights',
+    blogLink: 'View All Articles',
+    partnerTitle: 'Partner With Us',
+    partnerBody:
+      'We welcome legitimate business inquiries and discussions about strategic partnerships across our intended sectors.',
+    partnerButton: 'Contact Us Today',
+    draft: 'Draft',
+    portraitNote: 'Illustrative image. The Chairman’s official portrait will follow.',
+    imageNote:
+      'Photography on this website is illustrative and does not depict RBLS HOLDINGS facilities, projects, or personnel.',
+    topbarLabel: 'Contact information',
   },
 
   about: {
@@ -428,6 +463,7 @@ export const en = {
     categories: {
       'investment-business': 'Investment & Business',
       'energy-infrastructure': 'Energy & Infrastructure',
+      'renewable-energy': 'Renewable Energy',
       workforce: 'Workforce & International Employment',
       'trade-supply-chain': 'Trade & Supply Chain',
       'real-estate': 'Real Estate',

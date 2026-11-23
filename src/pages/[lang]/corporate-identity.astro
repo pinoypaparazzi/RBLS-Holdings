@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import { PAGE_IMAGES } from '../../config/images';
 import Logo from '../../components/Logo.astro';
 import { SITE } from '../../config/site';
 import { getDict, langStaticPaths, localePath, type Lang } from '../../i18n';
@@ -26,7 +27,7 @@ const swatches = [
 ---
 
 <BaseLayout lang={lang} path="/corporate-identity/" title={c.metaTitle} description={c.metaDescription} breadcrumbs={breadcrumbs}>
-  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.heading} lead={c.lead} breadcrumbs={breadcrumbs} />
+  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.heading} lead={c.lead} breadcrumbs={breadcrumbs} image={PAGE_IMAGES['/corporate-identity/']} />
 
   <section class="section">
     <div class="container emblem-grid">

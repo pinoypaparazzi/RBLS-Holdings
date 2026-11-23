@@ -2,6 +2,8 @@
 title: Understanding Regulatory Considerations in International Workforce Services
 description: Why recruitment for overseas employment is closely regulated in the Philippines, which agencies are involved, and how workers and employers can protect themselves.
 category: workforce
+datePublished: 2026-11-24
+image: workforceTeam
 tags:
   - Workforce
   - Overseas employment

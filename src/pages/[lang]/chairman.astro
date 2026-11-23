@@ -1,9 +1,14 @@
 ---
 // Chairman's message. DRAFT until REVIEW.chairmanMessageApproved is set to
 // true in src/config/site.ts after Ramon Robles approves the text.
-// No portrait is shown: no authorized photograph has been supplied.
+// The portrait is an anonymous silhouette PLACEHOLDER (IMAGES.chairmanPlaceholder),
+// captioned as illustrative. Replace it with an approved photograph of the
+// Chairman in src/config/images.ts. Never present a stand-in as Ramon Robles.
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import Photo from '../../components/Photo.astro';
+import { IMAGES } from '../../config/images';
 import PageHero from '../../components/PageHero.astro';
+import { PAGE_IMAGES } from '../../config/images';
 import ReviewNotice from '../../components/ReviewNotice.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { REVIEW } from '../../config/site';
@@ -23,10 +28,19 @@ const breadcrumbs = [
 ---
 
 <BaseLayout lang={lang} path="/chairman/" title={c.metaTitle} description={c.metaDescription} breadcrumbs={breadcrumbs}>
-  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.heading} lead={c.lead} breadcrumbs={breadcrumbs} />
+  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.heading} lead={c.lead} breadcrumbs={breadcrumbs} image={PAGE_IMAGES['/chairman/']} />
 
   <section class="section">
-    <div class="container container-narrow">
+    <div class="container chairman-layout">
+      <figure class="portrait">
+        <Photo name="chairmanPlaceholder" lang={lang} widths={[400, 700]} sizes="(min-width: 56em) 20rem, 90vw" />
+        <figcaption>
+          <strong>{c.signName}</strong>
+          <span>{c.signTitle}</span>
+          {IMAGES.chairmanPlaceholder.placeholder && <em>{t.landing.portraitNote}</em>}
+        </figcaption>
+      </figure>
+      <div>
       <ReviewNotice lang={lang} approved={REVIEW.chairmanMessageApproved} text={t.review.chairman} />
       <article class="letter">
         <div class="letter-mark" aria-hidden="true">“</div>
@@ -39,6 +53,7 @@ const breadcrumbs = [
           <p class="sign-title">{c.signTitle}</p>
         </footer>
       </article>
+      </div>
     </div>
   </section>
 
@@ -46,6 +61,65 @@ const breadcrumbs = [
 </BaseLayout>
 
 <style>
+  .chairman-layout {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+    max-width: 66rem;
+  }
+
+  @media (min-width: 56em) {
+    .chairman-layout {
+      grid-template-columns: 20rem minmax(0, 1fr);
+      gap: 3.5rem;
+    }
+
+    .portrait {
+      position: sticky;
+      top: 5rem;
+    }
+  }
+
+  .portrait {
+    margin: 0;
+  }
+
+  .portrait :global(img) {
+    aspect-ratio: 4 / 5;
+    box-shadow: var(--shadow-soft);
+    border-bottom: 2px solid var(--color-gold);
+  }
+
+  @media (max-width: 55.99em) {
+    .portrait {
+      max-width: 20rem;
+    }
+  }
+
+  .portrait figcaption {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    margin-top: 1rem;
+  }
+
+  .portrait strong {
+    font-family: var(--font-heading);
+    font-weight: 400;
+    font-size: 1.35rem;
+    color: var(--color-navy);
+  }
+
+  .portrait span {
+    color: var(--color-text-muted);
+  }
+
+  .portrait em {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--color-text-muted);
+  }
+
   .letter {
     position: relative;
     background: var(--color-surface);

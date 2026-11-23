@@ -17,6 +17,8 @@ export const zhCN: Dict = {
     home: '首页',
     about: '关于我们',
     sectors: '业务领域',
+    businesses: '我们的业务',
+    allSectors: '全部业务领域',
     chairman: '董事长致辞',
     insights: '观点与洞察',
     contact: '联系我们',
@@ -115,6 +117,36 @@ export const zhCN: Dict = {
     ctaTitle: '开启交流',
     ctaBody: '如果您正在探索商业机会、合作伙伴关系或商业往来，我们期待您的来信。',
     ctaButton: '提交商务咨询',
+  },
+
+  landing: {
+    heroLead:
+      '一家正在筹建中的菲律宾控股公司，拟在能源与基础设施、可再生能源、人力资源服务、贸易及房地产等领域寻求发展机会，坚持审慎评估与长期合作。',
+    heroCta: '进一步了解我们',
+    sectorsLabel: '我们的业务',
+    whatTitle: '什么是 RBLS HOLDINGS？',
+    whatBody:
+      'RBLS HOLDINGS 是一家正在筹建中的菲律宾控股公司，计划在选定领域发展和持有企业权益。我们注重审慎评估、负责任的管理，以及能够为合作伙伴和社区创造长期价值的合作关系。',
+    whatLink: '了解 RBLS HOLDINGS',
+    chairmanTitle: '董事长致辞',
+    chairmanExcerpt:
+      '我们筹建 RBLS HOLDINGS 基于一个朴素的信念：持久的价值需要耐心积累，依靠自律、对法律的尊重，以及秉持相同标准的合作伙伴。',
+    chairmanLink: '阅读致辞全文',
+    identityTitle: '企业形象',
+    identityBody: '一家以诚信、合作与长远眼光为指引的控股公司。',
+    identityValues: ['诚信', '合作', '成长', '人才', '可持续'],
+    identityLink: '了解企业形象',
+    mvTitle: '使命与愿景',
+    mvNote: '以下为拟议表述，尚待批准。',
+    blogTitle: '最新观点',
+    blogLink: '查看全部文章',
+    partnerTitle: '与我们合作',
+    partnerBody: '我们欢迎正当的商务咨询，以及在我们拟发展领域开展战略合作的洽谈。',
+    partnerButton: '立即联系我们',
+    draft: '草稿',
+    portraitNote: '示意图片。董事长正式照片将于稍后提供。',
+    imageNote: '本网站所用图片仅作示意，并非 RBLS HOLDINGS 的设施、项目或人员。',
+    topbarLabel: '联系信息',
   },
 
   about: {
@@ -349,6 +381,7 @@ export const zhCN: Dict = {
     categories: {
       'investment-business': '投资与商业',
       'energy-infrastructure': '能源与基础设施',
+      'renewable-energy': '可再生能源',
       workforce: '人力资源与国际就业',
       'trade-supply-chain': '贸易与供应链',
       'real-estate': '房地产',

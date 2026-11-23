@@ -2,6 +2,8 @@
 title: Due Diligence Principles for Commercial Opportunities
 description: Practical principles for evaluating a business opportunity before committing to it, from verifying counterparties to understanding regulatory and financial risk.
 category: investment-business
+datePublished: 2026-11-24
+image: documentsReview
 tags:
   - Due diligence
   - Risk management

@@ -19,6 +19,10 @@ const insights = defineCollection({
     datePublished: z.coerce.date().optional(),
     dateModified: z.coerce.date().optional(),
     author: z.string().default('RBLS HOLDINGS'),
+    /** Optional photo key from src/config/images.ts (e.g. "solarAerial"). */
+    image: z.string().optional(),
+    /** Featured articles are listed first (e.g. on the home page). */
+    featured: z.boolean().default(false),
     /** Drafts are not built or listed. */
     draft: z.boolean().default(false),
   }),

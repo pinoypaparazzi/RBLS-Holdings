@@ -5,8 +5,24 @@ being organized. It's a static site built with **Astro** and hosted on
 **Netlify**, in English, Simplified Chinese and Arabic. Inquiries go
 through **Netlify Forms**.
 
-> **Status:** working draft, not yet launched. Before going live, work
-> through the [pre-launch checklist](#pre-launch-checklist).
+> **Status:** presentation prototype, not yet launched. All photography is
+> temporary stock placeholder imagery (see [Images](#images-and-replacing-them)).
+> Before going live, work through the [pre-launch checklist](#pre-launch-checklist).
+
+### Home page layout
+
+The home page follows the approved reference design:
+
+1. A corporate information bar: emblem, wordmark, address, phone and email.
+2. A navigation bar with an "Our Businesses" dropdown.
+3. A four-panel panoramic hero: energy storage, engineers, a port and the
+   city skyline.
+4. A six-sector icon strip.
+5. A three-column introduction: what RBLS HOLDINGS is, the Chairman's
+   message excerpt, and the company's identity.
+6. Mission & Vision over a landscape photo, with the latest insights beside
+   it.
+7. A "Partner With Us" strip.
 
 ## What the website includes
 
@@ -164,9 +180,51 @@ None of this has been done yet:
   - `addressVerified`: also adds the address to search-engine data
 - **Colours:** `src/styles/global.css` (`--color-navy`, `--color-gold`,
   `--color-ivory`).
+- **Home page text:** `landing` in each language file. Mission and vision
+  are under `missionVision`.
 - **Logo:** the original is `assets/logos/Luxury RBLS Holdings Emblem.png`.
   Never edit it. To swap in a new version, add the file and change the
   import in `src/lib/brand.ts`.
+
+### Images and replacing them
+
+**Every photo on the site is a temporary placeholder.**
+
+- **What they are:** stock photographs from Unsplash, used under the free
+  [Unsplash License](https://unsplash.com/license). They're stored in
+  `assets/images/placeholders/`, and `CREDITS.md` there lists each one's
+  source.
+- **What they are not:** they don't show RBLS HOLDINGS facilities, projects,
+  staff or offices. A note in the footer says so while any placeholder is
+  in use.
+- **Not AI-generated:** no AI image generator was available in the
+  development environment, so licensed stock photography was used instead.
+- **The Chairman's portrait** is an anonymous silhouette, captioned
+  "Illustrative image". It is not, and must never be presented as, a photo
+  of Ramon Robles.
+
+All photos are referenced in one file, `src/config/images.ts`. To replace
+one:
+
+1. Add the authentic photo to `assets/images/`, for example
+   `assets/images/final/`. Use JPG or PNG, at least 2000 px wide for
+   banners.
+2. In `src/config/images.ts`, point the matching `import` at the new file.
+3. Update its alt text in all three languages, and set `placeholder: false`.
+4. Run `npm run build`. Every page that uses the photo updates, and Astro
+   resizes and compresses it automatically.
+
+When no placeholders are left, the footer note disappears automatically.
+
+| Registry key | Used for |
+| --- | --- |
+| `heroEnergy`, `heroEngineers`, `portDusk`, `skylineSunset` | Home hero panels (`portDusk` is also the Trading sector banner) |
+| `energyTanks`, `solarFarm`, `workforceTeam`, `realEstateAerial`, `meeting` | Sector banners and cards |
+| `glassBuilding`, `towerFacade` | Home introduction; Corporate Identity and About banners |
+| `chairmanPlaceholder` | Chairman portrait. **Replace with an approved photo.** |
+| `mountainsDusk` | Mission & Vision |
+| `cityNight` | Chairman and Contact banners |
+| `documentsReview`, `solarAerial` | Insights banner and article images |
 
 ### Translations
 
@@ -181,9 +239,12 @@ then set `REVIEW.translationsReviewed` to `true`.
    block (`title`, `description`, `category`, `tags`) from an existing
    article.
 2. Allowed categories are `investment-business`, `energy-infrastructure`,
-   `workforce`, `trade-supply-chain`, `real-estate` and `company-news`.
-3. Add `datePublished: 2026-12-01` only when the date is real. The current
-   articles have no date on purpose.
+   `renewable-energy`, `workforce`, `trade-supply-chain`, `real-estate`
+   and `company-news`.
+3. Set `datePublished` to the real publication date. The current five
+   articles were first published on the prototype site on 2026-11-24.
+   Optionally add `image:` (a key from `src/config/images.ts`), or
+   `featured: true` to show the article first on the home page.
 4. To translate an article, save the translation with the **same file
    name** under `zh-cn/` or `ar/`. The language switcher and search
    engines link the versions together automatically.
@@ -225,5 +286,11 @@ then set `REVIEW.translationsReviewed` to `true`.
 - [ ] Set up form email notifications and **send a real test inquiry**.
 - [ ] Check the 404 pages on the live site, e.g. `/en/does-not-exist/`.
 - [ ] Verify Google Search Console and submit the sitemap.
-- [ ] Optionally, add professionally licensed photography (none is used
-      now, to avoid unlicensed or misleading images).
+- [ ] Replace every placeholder photo in `src/config/images.ts` with
+      authentic, approved photography, or review each placeholder
+      deliberately. This includes the hero, sector, office and team
+      images.
+- [ ] Add an approved, authentic portrait of the Chairman, replacing the
+      silhouette.
+- [ ] Do a final SEO review, and test on real phones, tablets and
+      browsers.

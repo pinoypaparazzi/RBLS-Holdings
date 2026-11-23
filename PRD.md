@@ -50,6 +50,17 @@ checklist.
 - Audience: Filipino businesspeople, private investors, Chinese and
   Middle Eastern businesspeople, institutional partners, suppliers.
 
+- Prototype redesign (2026-11-24): an editorial home page following the
+  owner's reference screenshot, with illustrative imagery for the
+  Chairman's presentation.
+  - The owner authorized AI-generated imagery. None was available in the
+    environment, so licensed Unsplash stock photos are used as
+    placeholders, listed in `src/config/images.ts`.
+  - Placeholders must never be presented as company assets, or as the
+    Chairman.
+  - All placeholders are to be replaced with authentic photography before
+    production.
+
 ## Open items (need the owner's action or decision)
 
 - Verify that the address may be published, and that the phone line and

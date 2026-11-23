@@ -2,6 +2,9 @@
 title: Key Considerations in Energy Infrastructure Development
 description: An overview of the commercial, safety, environmental, and regulatory questions that shape fuel storage and other energy infrastructure projects in the Philippines.
 category: energy-infrastructure
+datePublished: 2026-11-24
+image: heroEnergy
+featured: true
 tags:
   - Energy
   - Infrastructure

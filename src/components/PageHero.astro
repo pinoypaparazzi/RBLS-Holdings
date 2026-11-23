@@ -1,6 +1,9 @@
 ---
-// Navy title band used at the top of every inner page.
+// Navy title band at the top of every inner page, optionally with a
+// photographic background (from src/config/images.ts) under a navy overlay.
 import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
+import Photo from './Photo.astro';
+import type { ImageKey } from '../config/images';
 import type { Lang } from '../i18n';
 
 interface Props {
@@ -9,12 +12,20 @@ interface Props {
   title: string;
   lead?: string;
   breadcrumbs?: Crumb[];
+  image?: ImageKey;
 }
 
-const { lang, eyebrow, title, lead, breadcrumbs } = Astro.props;
+const { lang, eyebrow, title, lead, breadcrumbs, image } = Astro.props;
 ---
 
-<section class="page-hero">
+<section class:list={['page-hero', { 'has-image': !!image }]}>
+  {
+    image && (
+      <div class="hero-photo">
+        <Photo name={image} lang={lang} decorative loading="eager" widths={[800, 1400, 2000]} />
+      </div>
+    )
+  }
   <svg class="hero-lines" viewBox="0 0 600 400" fill="none" aria-hidden="true" focusable="false">
     <path d="M40 380 C 180 160, 380 60, 600 40" stroke="currentColor" stroke-width="1" />
     <path d="M110 400 C 240 210, 420 120, 600 100" stroke="currentColor" stroke-width="0.75" />
@@ -30,6 +41,37 @@ const { lang, eyebrow, title, lead, breadcrumbs } = Astro.props;
 </section>
 
 <style>
+  .has-image {
+    min-height: clamp(20rem, 34vw, 28rem);
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .has-image > .container {
+    width: 100%;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+  }
+
+  /* Navy overlay keeps the text readable over any photo. */
+  .hero-photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(16, 31, 50, 0.95) 0%, rgba(16, 31, 50, 0.8) 45%, rgba(16, 31, 50, 0.35) 100%),
+      linear-gradient(0deg, rgba(16, 31, 50, 0.6), transparent 50%);
+  }
+
+  :global([dir='rtl']) .hero-photo::after {
+    background:
+      linear-gradient(270deg, rgba(16, 31, 50, 0.95) 0%, rgba(16, 31, 50, 0.8) 45%, rgba(16, 31, 50, 0.35) 100%),
+      linear-gradient(0deg, rgba(16, 31, 50, 0.6), transparent 50%);
+  }
+
   .hero-lines {
     position: absolute;
     inset-block: 0;
@@ -39,6 +81,10 @@ const { lang, eyebrow, title, lead, breadcrumbs } = Astro.props;
     color: var(--color-gold);
     opacity: 0.22;
     pointer-events: none;
+  }
+
+  .has-image .hero-lines {
+    opacity: 0.12;
   }
 
   :global([dir='rtl']) .hero-lines {

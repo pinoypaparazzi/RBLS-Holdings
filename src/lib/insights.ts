@@ -17,6 +17,7 @@ export async function getAllArticles(): Promise<Article[]> {
     })
     .filter((article) => isLang(article.lang) && article.slug)
     .sort((a, b) => {
+      if (a.entry.data.featured !== b.entry.data.featured) return a.entry.data.featured ? -1 : 1;
       const da = a.entry.data.datePublished?.getTime() ?? 0;
       const db = b.entry.data.datePublished?.getTime() ?? 0;
       return db - da || a.entry.data.title.localeCompare(b.entry.data.title);

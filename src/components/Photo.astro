@@ -1,0 +1,56 @@
+---
+// Responsive photo from the central registry (src/config/images.ts).
+// Astro generates resized WebP copies; the source files are never altered.
+import { Image } from 'astro:assets';
+import { IMAGES, type ImageKey } from '../config/images';
+import type { Lang } from '../i18n';
+
+interface Props {
+  name: ImageKey;
+  lang: Lang;
+  /** Rendered widths to generate. */
+  widths?: number[];
+  /** The sizes attribute (how wide the image displays). */
+  sizes?: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+  /** Empty alt for purely decorative use. */
+  decorative?: boolean;
+}
+
+const {
+  name,
+  lang,
+  widths = [480, 800, 1200, 1600],
+  sizes = '100vw',
+  loading = 'lazy',
+  class: className,
+  decorative = false,
+} = Astro.props;
+const image = IMAGES[name];
+const largest = Math.max(...widths);
+---
+
+<Image
+  src={image.src}
+  alt={decorative ? '' : image.alt[lang]}
+  widths={widths}
+  width={largest}
+  sizes={sizes}
+  format="webp"
+  quality={72}
+  loading={loading}
+  decoding="async"
+  fetchpriority={loading === 'eager' ? 'high' : undefined}
+  class:list={['photo', className]}
+  style={image.position ? `object-position: ${image.position}` : undefined}
+  data-placeholder-image={image.placeholder ? 'true' : undefined}
+/>
+
+<style>
+  .photo {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+</style>

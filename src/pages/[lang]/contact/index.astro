@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
+import { PAGE_IMAGES } from '../../../config/images';
 import ContactDetails from '../../../components/ContactDetails.astro';
 import ContactForm from '../../../components/ContactForm.astro';
 import { getDict, langStaticPaths, localePath, type Lang } from '../../../i18n';
@@ -15,7 +16,7 @@ const breadcrumbs = [{ label: t.nav.home, href: localePath(lang, '/') }, { label
 ---
 
 <BaseLayout lang={lang} path="/contact/" title={c.metaTitle} description={c.metaDescription} breadcrumbs={breadcrumbs}>
-  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.heading} lead={c.lead} breadcrumbs={breadcrumbs} />
+  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.heading} lead={c.lead} breadcrumbs={breadcrumbs} image={PAGE_IMAGES['/contact/']} />
 
   <section class="section section-surface">
     <div class="container contact-layout">

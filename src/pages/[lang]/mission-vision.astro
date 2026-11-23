@@ -3,6 +3,7 @@
 // REVIEW.missionVisionApproved is set to true in src/config/site.ts.
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/PageHero.astro';
+import { PAGE_IMAGES } from '../../config/images';
 import ReviewNotice from '../../components/ReviewNotice.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { REVIEW } from '../../config/site';
@@ -22,7 +23,7 @@ const breadcrumbs = [
 ---
 
 <BaseLayout lang={lang} path="/mission-vision/" title={m.metaTitle} description={m.metaDescription} breadcrumbs={breadcrumbs}>
-  <PageHero lang={lang} eyebrow={m.eyebrow} title={m.heading} lead={m.lead} breadcrumbs={breadcrumbs} />
+  <PageHero lang={lang} eyebrow={m.eyebrow} title={m.heading} lead={m.lead} breadcrumbs={breadcrumbs} image={PAGE_IMAGES['/mission-vision/']} />
 
   <section class="section">
     <div class="container">

@@ -17,6 +17,7 @@ export type SectorSlug = (typeof SECTOR_SLUGS)[number];
 export const INSIGHT_CATEGORIES = [
   'investment-business',
   'energy-infrastructure',
+  'renewable-energy',
   'workforce',
   'trade-supply-chain',
   'real-estate',

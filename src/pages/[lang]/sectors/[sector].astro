@@ -3,6 +3,7 @@ import BaseLayout from '../../../layouts/BaseLayout.astro';
 import PageHero from '../../../components/PageHero.astro';
 import SectorIcon from '../../../components/SectorIcon.astro';
 import { SECTOR_SLUGS, type SectorSlug } from '../../../config/sectors';
+import { SECTOR_IMAGES } from '../../../config/images';
 import { LOCALES, getDict, localePath, type Lang } from '../../../i18n';
 
 export function getStaticPaths() {
@@ -35,7 +36,7 @@ const contactHref = `${localePath(lang, '/contact/')}?type=${encodeURIComponent(
 ---
 
 <BaseLayout lang={lang} path={`/sectors/${slug}/`} title={item.name} description={item.metaDescription} breadcrumbs={breadcrumbs}>
-  <PageHero lang={lang} eyebrow={s.eyebrow} title={item.name} lead={item.short} breadcrumbs={breadcrumbs} />
+  <PageHero lang={lang} eyebrow={s.eyebrow} title={item.name} lead={item.short} breadcrumbs={breadcrumbs} image={SECTOR_IMAGES[slug]} />
 
   <section class="section">
     <div class="container sector-layout">
