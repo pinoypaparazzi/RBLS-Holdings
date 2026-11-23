@@ -25,7 +25,7 @@ const breadcrumbs = [
 <BaseLayout lang={lang} path="/mission-vision/" title={m.metaTitle} description={m.metaDescription} breadcrumbs={breadcrumbs}>
   <PageHero lang={lang} eyebrow={m.eyebrow} title={m.heading} lead={m.lead} breadcrumbs={breadcrumbs} image={PAGE_IMAGES['/mission-vision/']} />
 
-  <section class="section">
+  <section class="section statements-section">
     <div class="container">
       <div class="notice-wrap">
         <ReviewNotice lang={lang} approved={REVIEW.missionVisionApproved} text={t.review.missionVision} />
@@ -48,10 +48,11 @@ const breadcrumbs = [
       <div class="section-header">
         <h2>{m.valuesTitle}</h2>
       </div>
-      <ul class="grid grid-3 values" role="list">
+      <ul class="grid grid-sectors values" role="list">
         {
-          t.home.principles.map((item) => (
-            <li class="card">
+          t.home.principles.map((item, index) => (
+            <li class="card value-card">
+              <span class="value-number" aria-hidden="true">{String(index + 1).padStart(2, '0')}</span>
               <h3>{item.title}</h3>
               <p>{item.text}</p>
             </li>
@@ -65,6 +66,11 @@ const breadcrumbs = [
 </BaseLayout>
 
 <style>
+  /* Half the usual bottom space, so the gap before the principles reads as one deliberate break. */
+  .statements-section {
+    padding-bottom: calc(var(--section-space) / 2);
+  }
+
   .notice-wrap {
     max-width: var(--max-width-text);
   }
@@ -104,7 +110,30 @@ const breadcrumbs = [
     margin: 0;
   }
 
-  .values p {
+  /* Principle cards: number, heading, then description, stacked and start-aligned. */
+  .value-card {
+    padding: clamp(1.75rem, 3vw, 2.25rem);
+  }
+
+  .value-number {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    color: var(--color-gold-deep);
+    margin-bottom: 0.75rem;
+  }
+
+  .value-card h3 {
+    font-size: clamp(1.3rem, 1.8vw, 1.45rem);
+    line-height: 1.3;
+    margin: 0 0 0.65rem;
+    text-wrap: balance;
+  }
+
+  .value-card p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.7;
     color: var(--color-text-muted);
   }
 </style>

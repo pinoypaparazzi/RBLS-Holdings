@@ -471,13 +471,18 @@ ol.grid {
   padding: 0;
 }
 
+/*
+ * Grid items stretch to equal heights. Items are column flex containers so
+ * content always stacks (heading above text). A card nested inside an item
+ * grows to fill it.
+ */
 .grid > li {
   display: flex;
+  flex-direction: column;
 }
 
-.grid > li > .card,
-.grid > li.card {
-  width: 100%;
+.grid > li > .card {
+  flex: 1;
 }
 
 .card {
