@@ -1,0 +1,91 @@
+---
+// Chairman's message. DRAFT until REVIEW.chairmanMessageApproved is set to
+// true in src/config/site.ts after Ramon Robles approves the text.
+// No portrait is shown: no authorized photograph has been supplied.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ReviewNotice from '../../components/ReviewNotice.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { REVIEW } from '../../config/site';
+import { getDict, langStaticPaths, localePath, type Lang } from '../../i18n';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+const c = t.chairman;
+
+const breadcrumbs = [
+  { label: t.nav.home, href: localePath(lang, '/') },
+  { label: t.nav.about, href: localePath(lang, '/about/') },
+  { label: c.metaTitle },
+];
+---
+
+<BaseLayout lang={lang} path="/chairman/" title={c.metaTitle} description={c.metaDescription} breadcrumbs={breadcrumbs}>
+  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.heading} lead={c.lead} breadcrumbs={breadcrumbs} />
+
+  <section class="section">
+    <div class="container container-narrow">
+      <ReviewNotice lang={lang} approved={REVIEW.chairmanMessageApproved} text={t.review.chairman} />
+      <article class="letter">
+        <div class="letter-mark" aria-hidden="true">“</div>
+        <div class="letter-body">
+          {c.paragraphs.map((p, i) => <p class:list={{ opening: i === 0 }}>{p}</p>)}
+        </div>
+        <footer class="signature">
+          <hr class="gold-rule" />
+          <p class="sign-name">{c.signName}</p>
+          <p class="sign-title">{c.signTitle}</p>
+        </footer>
+      </article>
+    </div>
+  </section>
+
+  <CtaBand title={t.home.ctaTitle} body={t.home.ctaBody} buttonLabel={t.home.ctaButton} href={localePath(lang, '/contact/')} />
+</BaseLayout>
+
+<style>
+  .letter {
+    position: relative;
+    background: var(--color-surface);
+    padding: clamp(2rem, 6vw, 4rem);
+    border-top: 2px solid var(--color-gold);
+  }
+
+  .letter-mark {
+    font-family: var(--font-heading);
+    font-size: 6rem;
+    line-height: 0.7;
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+  }
+
+  .letter-body p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.1rem, 1.8vw, 1.25rem);
+    line-height: 1.8;
+    color: var(--color-text);
+  }
+
+  :global(:lang(ar)) .letter-body p {
+    line-height: 2;
+  }
+
+  .letter-body .opening {
+    font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+    color: var(--color-navy);
+  }
+
+  .sign-name {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-navy);
+    margin: 0;
+  }
+
+  .sign-title {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+</style>

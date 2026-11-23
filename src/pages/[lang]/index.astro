@@ -1,0 +1,388 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Logo from '../../components/Logo.astro';
+import SectorIcon from '../../components/SectorIcon.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { SITE } from '../../config/site';
+import { SECTOR_SLUGS } from '../../config/sectors';
+import { getDict, langStaticPaths, localePath, type Lang } from '../../i18n';
+import { getArticlesForLang } from '../../lib/insights';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+const h = t.home;
+const articles = (await getArticlesForLang(lang)).slice(0, 3);
+---
+
+<BaseLayout lang={lang} path="/" title={h.metaTitle} titleIsFull description={h.metaDescription}>
+  <section class="hero">
+    <svg class="hero-arcs" viewBox="0 0 800 600" fill="none" aria-hidden="true" focusable="false">
+      <path d="M-20 560 C 220 260, 520 90, 820 60" stroke="currentColor" stroke-width="1" />
+      <path d="M60 600 C 290 330, 560 170, 820 140" stroke="currentColor" stroke-width="0.75" />
+      <path d="M160 620 C 370 400, 600 250, 820 225" stroke="currentColor" stroke-width="0.5" />
+    </svg>
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <p class="eyebrow">{h.eyebrow}</p>
+        <h1>{h.headline}</h1>
+        <p class="hero-lead">{h.lead}</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href={localePath(lang, '/sectors/')}>{h.ctaPrimary}</a>
+          <a class="btn btn-outline-light" href={localePath(lang, '/contact/')}>{h.ctaSecondary}</a>
+        </div>
+      </div>
+      <div class="hero-emblem">
+        <Logo size={360} alt={t.common.logoAlt} loading="eager" />
+      </div>
+    </div>
+    <div class="container">
+      <p class="hero-tagline" lang="en" dir="ltr">{SITE.tagline}</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container intro-grid">
+      <div>
+        <p class="eyebrow">{h.introEyebrow}</p>
+        <h2>{h.introTitle}</h2>
+      </div>
+      <div>
+        {h.introBody.map((p) => <p class="lead">{p}</p>)}
+        <a class="text-link" href={localePath(lang, '/about/')}>{h.introLink} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">{h.sectorsEyebrow}</p>
+        <h2>{h.sectorsTitle}</h2>
+        <p>{h.sectorsLead}</p>
+      </div>
+      <ul class="grid grid-3 sector-grid" role="list">
+        {
+          SECTOR_SLUGS.map((slug) => {
+            const s = t.sectors.items[slug];
+            return (
+              <li>
+                <a class="card card-link" href={localePath(lang, `/sectors/${slug}/`)}>
+                  <SectorIcon name={slug} class="card-icon" />
+                  <h3>{s.name}</h3>
+                  <p>{s.short}</p>
+                  <span class="text-link">
+                    {t.common.learnMore} <span class="arrow" aria-hidden="true">→</span>
+                  </span>
+                </a>
+              </li>
+            );
+          })
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section-dark">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">{h.principlesEyebrow}</p>
+        <h2>{h.principlesTitle}</h2>
+      </div>
+      <ol class="principles" role="list">
+        {
+          h.principles.map((item, index) => (
+            <li>
+              <span class="principle-number" aria-hidden="true">
+                {String(index + 1).padStart(2, '0')}
+              </span>
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container partners-grid">
+      <div>
+        <p class="eyebrow">{h.partnersEyebrow}</p>
+        <h2>{h.partnersTitle}</h2>
+        {h.partnersBody.map((p) => <p>{p}</p>)}
+        <a class="btn btn-primary" href={localePath(lang, '/contact/')}>{h.partnersCta}</a>
+      </div>
+      <div class="partners-list">
+        <h3>{h.partnersListTitle}</h3>
+        <ul class="check-list">
+          {h.partnersList.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container chairman-teaser">
+      <div class="chairman-mark" aria-hidden="true">“</div>
+      <div>
+        <p class="eyebrow">{h.chairmanEyebrow}</p>
+        <h2>{h.chairmanTitle}</h2>
+        <p class="lead">{h.chairmanBody}</p>
+        <a class="text-link" href={localePath(lang, '/chairman/')}>{h.chairmanLink} <span class="arrow" aria-hidden="true">→</span></a>
+      </div>
+    </div>
+  </section>
+
+  {
+    articles.length > 0 && (
+      <section class="section">
+        <div class="container">
+          <div class="section-header insights-header">
+            <div>
+              <p class="eyebrow">{h.insightsEyebrow}</p>
+              <h2>{h.insightsTitle}</h2>
+            </div>
+            <a class="text-link" href={localePath(lang, '/insights/')}>
+              {h.insightsLink} <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+          <ul class="grid grid-3" role="list">
+            {articles.map(({ article, isFallback }) => (
+              <li>
+                <a class="card card-link" href={localePath(article.lang, `/insights/${article.slug}/`)} hreflang={isFallback ? 'en' : undefined}>
+                  <span class="tag">{t.insights.categories[article.entry.data.category]}</span>
+                  <h3 class="article-title" lang={isFallback ? 'en' : undefined} dir={isFallback ? 'ltr' : undefined}>
+                    {article.entry.data.title}
+                  </h3>
+                  {isFallback && <span class="badge">{t.insights.englishOnlyBadge}</span>}
+                  <span class="text-link">
+                    {t.common.readArticle} <span class="arrow" aria-hidden="true">→</span>
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    )
+  }
+
+  <CtaBand title={h.ctaTitle} body={h.ctaBody} buttonLabel={h.ctaButton} href={localePath(lang, '/contact/')} />
+</BaseLayout>
+
+<style>
+  .hero {
+    position: relative;
+    overflow: hidden;
+    background:
+      radial-gradient(ellipse at 75% 40%, rgba(198, 165, 104, 0.1), transparent 60%),
+      var(--color-navy);
+    color: var(--color-text-on-dark);
+    padding-block: clamp(3.5rem, 8vw, 6.5rem) 2rem;
+  }
+
+  :global([dir='rtl']) .hero {
+    background:
+      radial-gradient(ellipse at 25% 40%, rgba(198, 165, 104, 0.1), transparent 60%),
+      var(--color-navy);
+  }
+
+  .hero-arcs {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    color: var(--color-gold);
+    opacity: 0.16;
+    pointer-events: none;
+  }
+
+  :global([dir='rtl']) .hero-arcs {
+    transform: scaleX(-1);
+  }
+
+  .hero-inner {
+    position: relative;
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  @media (min-width: 60em) {
+    .hero-inner {
+      grid-template-columns: 1.35fr 1fr;
+    }
+  }
+
+  .hero h1 {
+    color: var(--color-ivory);
+    font-size: clamp(2.4rem, 5.5vw, 4rem);
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+
+  :global(:lang(ar)) .hero h1 {
+    line-height: 1.4;
+  }
+
+  .hero-lead {
+    font-size: clamp(1.05rem, 1.5vw, 1.18rem);
+    color: var(--color-text-on-dark-muted);
+    max-width: 40rem;
+    margin-bottom: 2.25rem;
+  }
+
+  .hero-emblem {
+    justify-self: center;
+  }
+
+  .hero-emblem :global(img) {
+    width: min(100%, 360px);
+    height: auto;
+    box-shadow:
+      0 30px 60px rgba(0, 0, 0, 0.35),
+      0 0 0 1px rgba(198, 165, 104, 0.25);
+  }
+
+  @media (max-width: 59.99em) {
+    .hero-emblem {
+      order: -1;
+      justify-self: start;
+    }
+
+    .hero-emblem :global(img) {
+      width: 140px;
+    }
+  }
+
+  .hero-tagline {
+    position: relative;
+    margin: clamp(2.5rem, 6vw, 4rem) 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--color-border-dark);
+    font-size: 0.78rem;
+    letter-spacing: 0.22em;
+    color: var(--color-gold);
+    text-align: center;
+  }
+
+  .intro-grid,
+  .partners-grid {
+    display: grid;
+    gap: 2rem 4rem;
+  }
+
+  @media (min-width: 56em) {
+    .intro-grid {
+      grid-template-columns: 1fr 1.3fr;
+    }
+
+    .partners-grid {
+      grid-template-columns: 1.2fr 1fr;
+      align-items: start;
+    }
+  }
+
+  .sector-grid,
+  .principles {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .sector-grid > li,
+  .grid > li {
+    display: flex;
+  }
+
+  .sector-grid .card,
+  .grid > li > .card {
+    width: 100%;
+  }
+
+  .card-link p {
+    color: var(--color-text-muted);
+    margin-bottom: 1.5rem;
+  }
+
+  .principles {
+    display: grid;
+    gap: 2.5rem 3rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  }
+
+  .principles li {
+    border-top: 1px solid var(--color-border-dark);
+    padding-top: 1.25rem;
+  }
+
+  .principle-number {
+    display: block;
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    color: var(--color-gold);
+    margin-bottom: 0.6rem;
+  }
+
+  .principles h3 {
+    font-size: 1.3rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .principles p {
+    margin: 0;
+    color: var(--color-text-on-dark-muted);
+  }
+
+  .partners-list {
+    background: var(--color-surface);
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 2px solid var(--color-gold);
+  }
+
+  .partners-list h3 {
+    font-size: 1.2rem;
+  }
+
+  .chairman-teaser {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem 2.5rem;
+    max-width: 58rem;
+  }
+
+  .chairman-mark {
+    font-family: var(--font-heading);
+    font-size: clamp(5rem, 12vw, 8rem);
+    line-height: 0.8;
+    color: var(--color-gold);
+  }
+
+  .insights-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1rem 2rem;
+    max-width: none;
+  }
+
+  .insights-header h2 {
+    margin-bottom: 0;
+  }
+
+  .article-title {
+    margin-top: 0.75rem;
+  }
+
+  .card-link .badge {
+    align-self: flex-start;
+    margin-bottom: 1.25rem;
+  }
+
+  .card-link .article-title + .text-link {
+    margin-top: auto;
+  }
+</style>

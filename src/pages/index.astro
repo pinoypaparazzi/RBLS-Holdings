@@ -1,0 +1,68 @@
+---
+// Root URL. On Netlify, "/" is redirected to "/en/" (netlify.toml), so this
+// page is only a fallback (e.g. local preview). It lets visitors choose a
+// language and forwards to English after a moment.
+import { LOCALES, LOCALE_META, localePath } from '../i18n';
+import { SITE } from '../config/site';
+---
+
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{SITE.name}</title>
+    <meta name="robots" content="noindex, follow" />
+    <meta http-equiv="refresh" content="3; url=/en/" />
+    {LOCALES.map((code) => <link rel="alternate" hreflang={LOCALE_META[code].hreflang} href={new URL(localePath(code, '/'), SITE.url).href} />)}
+    <link rel="alternate" hreflang="x-default" href={new URL('/en/', SITE.url).href} />
+    <style>
+      body {
+        margin: 0;
+        min-height: 100vh;
+        display: grid;
+        place-content: center;
+        gap: 1.5rem;
+        text-align: center;
+        background: #101f32;
+        color: #f5f3ee;
+        font-family: 'Segoe UI', system-ui, sans-serif;
+      }
+      h1 {
+        font-family: 'Palatino Linotype', Palatino, Georgia, serif;
+        font-weight: 400;
+        letter-spacing: 0.12em;
+      }
+      ul {
+        list-style: none;
+        display: flex;
+        gap: 1rem;
+        justify-content: center;
+        padding: 0;
+      }
+      a {
+        color: #c6a568;
+        padding: 0.5rem 1rem;
+        border: 1px solid #c6a568;
+        text-decoration: none;
+      }
+      a:focus-visible {
+        outline: 3px solid #f5f3ee;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>{SITE.name}</h1>
+    <ul>
+      {
+        LOCALES.map((code) => (
+          <li>
+            <a href={localePath(code, '/')} lang={LOCALE_META[code].htmlLang} hreflang={LOCALE_META[code].hreflang}>
+              {LOCALE_META[code].label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </body>
+</html>

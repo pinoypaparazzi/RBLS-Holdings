@@ -1,0 +1,67 @@
+---
+// Privacy policy. DRAFT until reviewed by Philippine privacy counsel;
+// set REVIEW.privacyPolicyReviewed to true in src/config/site.ts afterwards.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ReviewNotice from '../../components/ReviewNotice.astro';
+import ContactDetails from '../../components/ContactDetails.astro';
+import { REVIEW } from '../../config/site';
+import { getDict, langStaticPaths, localePath, type Lang } from '../../i18n';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+const p = t.privacy;
+
+const breadcrumbs = [{ label: t.nav.home, href: localePath(lang, '/') }, { label: p.metaTitle }];
+---
+
+<BaseLayout lang={lang} path="/privacy/" title={p.metaTitle} description={p.metaDescription} breadcrumbs={breadcrumbs}>
+  <PageHero lang={lang} eyebrow={p.eyebrow} title={p.heading} lead={p.lead} breadcrumbs={breadcrumbs} />
+
+  <section class="section">
+    <div class="container container-narrow">
+      <ReviewNotice lang={lang} approved={REVIEW.privacyPolicyReviewed} text={t.review.privacy} />
+      <div class="prose">
+        {
+          p.sections.map((section) => (
+            <section>
+              <h2>{section.heading}</h2>
+              {section.body.map((para) => (
+                <p>{para}</p>
+              ))}
+              {section.list.length > 0 && (
+                <ul>
+                  {section.list.map((item) => (
+                    <li>{item}</li>
+                  ))}
+                </ul>
+              )}
+            </section>
+          ))
+        }
+        <div class="privacy-contact">
+          <ContactDetails lang={lang} />
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .prose section:first-child h2 {
+    margin-top: 0;
+  }
+
+  .prose h2 {
+    font-size: 1.4rem;
+  }
+
+  .privacy-contact {
+    margin-top: 1.5rem;
+    padding: 1.5rem;
+    background: var(--color-surface);
+    border-top: 2px solid var(--color-gold);
+  }
+</style>

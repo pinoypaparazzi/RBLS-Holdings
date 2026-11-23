@@ -1,0 +1,47 @@
+---
+// Navy title band used at the top of every inner page.
+import Breadcrumbs, { type Crumb } from './Breadcrumbs.astro';
+import type { Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  eyebrow?: string;
+  title: string;
+  lead?: string;
+  breadcrumbs?: Crumb[];
+}
+
+const { lang, eyebrow, title, lead, breadcrumbs } = Astro.props;
+---
+
+<section class="page-hero">
+  <svg class="hero-lines" viewBox="0 0 600 400" fill="none" aria-hidden="true" focusable="false">
+    <path d="M40 380 C 180 160, 380 60, 600 40" stroke="currentColor" stroke-width="1" />
+    <path d="M110 400 C 240 210, 420 120, 600 100" stroke="currentColor" stroke-width="0.75" />
+    <path d="M190 400 C 300 260, 460 180, 600 165" stroke="currentColor" stroke-width="0.5" />
+  </svg>
+  <div class="container">
+    {breadcrumbs && <Breadcrumbs lang={lang} items={breadcrumbs} />}
+    {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+    <h1>{title}</h1>
+    {lead && <p class="lead">{lead}</p>}
+    <slot />
+  </div>
+</section>
+
+<style>
+  .hero-lines {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: 0;
+    width: min(55%, 40rem);
+    height: 100%;
+    color: var(--color-gold);
+    opacity: 0.22;
+    pointer-events: none;
+  }
+
+  :global([dir='rtl']) .hero-lines {
+    transform: scaleX(-1);
+  }
+</style>

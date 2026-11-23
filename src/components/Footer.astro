@@ -1,0 +1,176 @@
+---
+import Logo from './Logo.astro';
+import ContactDetails from './ContactDetails.astro';
+import LanguageSwitcher, { type LangLink } from './LanguageSwitcher.astro';
+import { SITE, REVIEW } from '../config/site';
+import { SECTOR_SLUGS } from '../config/sectors';
+import { getDict, localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  langLinks: Record<Lang, LangLink>;
+}
+
+const { lang, langLinks } = Astro.props;
+const t = getDict(lang);
+const year = new Date().getFullYear();
+
+const companyLinks = [
+  { label: t.nav.about, path: '/about/' },
+  { label: t.nav.chairman, path: '/chairman/' },
+  { label: t.nav.identity, path: '/corporate-identity/' },
+  { label: t.nav.missionVision, path: '/mission-vision/' },
+  { label: t.nav.insights, path: '/insights/' },
+  { label: t.nav.contact, path: '/contact/' },
+];
+---
+
+<footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <Logo size={112} alt={t.common.logoAlt} />
+      <p>{t.footer.about}</p>
+      <p class="status">{t.footer.status}</p>
+    </div>
+
+    <nav aria-label={t.footer.company}>
+      <h2>{t.footer.company}</h2>
+      <ul>
+        {companyLinks.map((link) => <li><a href={localePath(lang, link.path)}>{link.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label={t.footer.sectors}>
+      <h2>{t.footer.sectors}</h2>
+      <ul>
+        {
+          SECTOR_SLUGS.map((slug) => (
+            <li>
+              <a href={localePath(lang, `/sectors/${slug}/`)}>{t.sectors.items[slug].name}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div>
+      <h2>{t.footer.contact}</h2>
+      <ContactDetails lang={lang} variant="dark" />
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <p>© {year} {SITE.name}. {t.footer.rights}</p>
+    <a href={localePath(lang, '/privacy/')}>{t.nav.privacy}</a>
+    <LanguageSwitcher lang={lang} links={langLinks} variant="footer" />
+  </div>
+
+  {
+    !REVIEW.translationsReviewed && t.footer.translationNote && (
+      <div class="container">
+        <p class="translation-note">{t.footer.translationNote}</p>
+      </div>
+    )
+  }
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--color-navy-deep);
+    color: var(--color-text-on-dark-muted);
+    font-size: 0.95rem;
+    padding-top: clamp(3rem, 6vw, 4.5rem);
+    border-top: 2px solid var(--color-gold);
+  }
+
+  .footer-grid {
+    display: grid;
+    gap: 2.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+    padding-bottom: 3rem;
+  }
+
+  @media (min-width: 64em) {
+    .footer-grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1.4fr;
+    }
+  }
+
+  .footer-brand :global(img) {
+    width: 112px;
+    height: 112px;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer-brand p {
+    max-width: 22rem;
+  }
+
+  .status {
+    font-size: 0.875rem;
+    border-inline-start: 2px solid var(--color-gold);
+    padding-inline-start: 0.75rem;
+  }
+
+  h2 {
+    font-family: var(--font-body);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+  }
+
+  :global(:lang(ar)) h2,
+  :global(:lang(zh-CN)) h2 {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.95rem;
+  }
+
+  ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.35rem;
+  }
+
+  ul a {
+    display: inline-block;
+    padding-block: 0.25rem;
+  }
+
+  a {
+    color: var(--color-ivory);
+    text-decoration: none;
+  }
+
+  a:hover {
+    color: var(--color-gold-light);
+    text-decoration: underline;
+  }
+
+  .footer-bottom {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem 1.5rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid var(--color-border-dark);
+    font-size: 0.875rem;
+  }
+
+  .footer-bottom p {
+    margin: 0;
+  }
+
+  .translation-note {
+    font-size: 0.8rem;
+    padding-bottom: 1.25rem;
+    margin: 0;
+    opacity: 0.85;
+  }
+</style>

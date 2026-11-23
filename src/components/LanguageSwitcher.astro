@@ -1,0 +1,93 @@
+---
+// Language links. Each link points to the same page in the other language,
+// or (when a translation does not exist, e.g. an English-only article) to
+// the closest equivalent section, with an explanatory label.
+import { LOCALES, LOCALE_META, getDict, type Lang } from '../i18n';
+
+export interface LangLink {
+  href: string;
+  /** Set when the link does not lead to a translation of the current page. */
+  note?: string;
+}
+
+interface Props {
+  lang: Lang;
+  links: Record<Lang, LangLink>;
+  variant?: 'header' | 'footer';
+}
+
+const { lang, links, variant = 'header' } = Astro.props;
+const t = getDict(lang);
+---
+
+<nav class:list={['lang-switch', variant]} aria-label={t.nav.language}>
+  <ul>
+    {
+      LOCALES.map((code) => {
+        const meta = LOCALE_META[code];
+        const link = links[code];
+        const label = variant === 'footer' ? meta.label : meta.short;
+        return (
+          <li>
+            <a
+              href={link.href}
+              lang={meta.htmlLang}
+              hreflang={link.note ? undefined : meta.hreflang}
+              aria-current={code === lang ? 'true' : undefined}
+              aria-label={link.note ? `${meta.label}: ${link.note}` : meta.label}
+              title={link.note}
+            >
+              {label}
+            </a>
+          </li>
+        );
+      })
+    }
+  </ul>
+</nav>
+
+<style>
+  ul {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 2.5rem;
+    min-width: 2.5rem;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.85rem;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--color-text-on-dark-muted);
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+  }
+
+  a:hover {
+    color: var(--color-ivory);
+    border-color: var(--color-border-dark);
+  }
+
+  a[aria-current='true'] {
+    color: var(--color-gold);
+    border-color: var(--color-gold);
+  }
+
+  .footer ul {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .footer a {
+    font-weight: 400;
+    font-size: 0.9rem;
+  }
+</style>

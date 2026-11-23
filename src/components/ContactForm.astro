@@ -1,0 +1,531 @@
+---
+/**
+ * Business inquiry form, delivered by Netlify Forms.
+ *
+ * How it works:
+ * - Netlify detects this form (data-netlify="true") when the site is
+ *   deployed and stores every submission. Email notifications to
+ *   rbls@rblsholdings.com are switched on in the Netlify dashboard
+ *   (see README.md). No API keys are needed or stored in this code.
+ * - With JavaScript: fields are validated, the data is sent with fetch(),
+ *   and the success message appears ONLY after Netlify returns a
+ *   successful response. Any failure shows an error with the email address.
+ * - Without JavaScript: the browser validates required fields and posts
+ *   normally; Netlify shows the /contact/received/ page after it has
+ *   accepted the submission.
+ * - Spam: a hidden honeypot field plus Netlify's built-in spam filtering.
+ *
+ * Local note: Netlify Forms only works on a deployed Netlify site. Running
+ * locally (npm run dev / preview), submitting shows the error message.
+ */
+import { SITE } from '../config/site';
+import { getDict, localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** Pre-selected inquiry type (an English option value). */
+  preselect?: string;
+}
+
+const { lang, preselect } = Astro.props;
+const t = getDict(lang);
+const f = t.contact.form;
+const options = Object.entries(f.inquiryOptions);
+
+const messages = {
+  ...f.errors,
+  sending: f.sending,
+  submit: f.submit,
+};
+
+const LIMITS = { name: 120, company: 160, email: 254, phone: 30, country: 100, messageMin: 20, messageMax: 4000 };
+---
+
+<div class="inquiry">
+  <form
+    class="inquiry-form"
+    name="inquiry"
+    method="POST"
+    action={localePath(lang, '/contact/received/')}
+    data-netlify="true"
+    netlify-honeypot="bot-field"
+    data-inquiry-form
+    data-messages={JSON.stringify(messages)}
+    data-limits={JSON.stringify(LIMITS)}
+  >
+    <input type="hidden" name="form-name" value="inquiry" />
+    <input type="hidden" name="language" value={lang} />
+
+    <div class="honeypot" aria-hidden="true">
+      <label>Leave this field empty <input name="bot-field" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <h2 class="form-title">{f.title}</h2>
+    <p class="form-intro">{f.intro}</p>
+
+    <div class="form-error-summary" role="alert" data-error-summary hidden>
+      <p>{f.errorSummary}</p>
+    </div>
+
+    <div class="field-grid">
+      <div class="field">
+        <label for={`full_name-${lang}`}>{f.fullName} <span class="req">{f.required}</span></label>
+        <input
+          id={`full_name-${lang}`}
+          name="full_name"
+          type="text"
+          autocomplete="name"
+          required
+          maxlength={LIMITS.name}
+          aria-describedby={`full_name-${lang}-error`}
+        />
+        <p class="field-error" id={`full_name-${lang}-error`} data-error-for="full_name"></p>
+      </div>
+
+      <div class="field">
+        <label for={`company-${lang}`}>{f.company} <span class="opt">{f.optional}</span></label>
+        <input
+          id={`company-${lang}`}
+          name="company"
+          type="text"
+          autocomplete="organization"
+          maxlength={LIMITS.company}
+          aria-describedby={`company-${lang}-error`}
+        />
+        <p class="field-error" id={`company-${lang}-error`} data-error-for="company"></p>
+      </div>
+
+      <div class="field">
+        <label for={`email-${lang}`}>{f.email} <span class="req">{f.required}</span></label>
+        <input
+          id={`email-${lang}`}
+          name="email"
+          type="email"
+          autocomplete="email"
+          inputmode="email"
+          dir="ltr"
+          required
+          maxlength={LIMITS.email}
+          aria-describedby={`email-${lang}-error`}
+        />
+        <p class="field-error" id={`email-${lang}-error`} data-error-for="email"></p>
+      </div>
+
+      <div class="field">
+        <label for={`phone-${lang}`}>{f.phone} <span class="opt">{f.optional}</span></label>
+        <input
+          id={`phone-${lang}`}
+          name="phone"
+          type="tel"
+          autocomplete="tel"
+          inputmode="tel"
+          dir="ltr"
+          maxlength={LIMITS.phone}
+          aria-describedby={`phone-${lang}-hint phone-${lang}-error`}
+        />
+        <p class="field-hint" id={`phone-${lang}-hint`}>{f.phoneHint}</p>
+        <p class="field-error" id={`phone-${lang}-error`} data-error-for="phone"></p>
+      </div>
+
+      <div class="field">
+        <label for={`country-${lang}`}>{f.country} <span class="opt">{f.optional}</span></label>
+        <input
+          id={`country-${lang}`}
+          name="country"
+          type="text"
+          autocomplete="country-name"
+          maxlength={LIMITS.country}
+          aria-describedby={`country-${lang}-error`}
+        />
+        <p class="field-error" id={`country-${lang}-error`} data-error-for="country"></p>
+      </div>
+
+      <div class="field">
+        <label for={`inquiry_type-${lang}`}>{f.inquiryType} <span class="req">{f.required}</span></label>
+        <select id={`inquiry_type-${lang}`} name="inquiry_type" required aria-describedby={`inquiry_type-${lang}-error`}>
+          <option value="" selected={!preselect}>{f.inquiryPlaceholder}</option>
+          {
+            options.map(([value, label]) => (
+              <option value={value} selected={value === preselect}>
+                {label}
+              </option>
+            ))
+          }
+        </select>
+        <p class="field-error" id={`inquiry_type-${lang}-error`} data-error-for="inquiry_type"></p>
+      </div>
+
+      <div class="field field-full">
+        <label for={`message-${lang}`}>{f.message} <span class="req">{f.required}</span></label>
+        <textarea
+          id={`message-${lang}`}
+          name="message"
+          rows="7"
+          required
+          minlength={LIMITS.messageMin}
+          maxlength={LIMITS.messageMax}
+          aria-describedby={`message-${lang}-hint message-${lang}-error`}></textarea>
+        <p class="field-hint" id={`message-${lang}-hint`}>{f.messageHint}</p>
+        <p class="field-error" id={`message-${lang}-error`} data-error-for="message"></p>
+      </div>
+
+      <div class="field field-full field-check">
+        <input
+          id={`privacy_consent-${lang}`}
+          name="privacy_consent"
+          type="checkbox"
+          value="yes"
+          required
+          aria-describedby={`privacy_consent-${lang}-error`}
+        />
+        <label for={`privacy_consent-${lang}`}>
+          {f.consentBefore}<a href={localePath(lang, '/privacy/')} target="_blank" rel="noopener">{f.consentLink}</a>{
+            f.consentAfter
+          }
+          <span class="req">{f.required}</span>
+        </label>
+        <p class="field-error" id={`privacy_consent-${lang}-error`} data-error-for="privacy_consent"></p>
+      </div>
+    </div>
+
+    <div class="form-actions">
+      <button class="btn btn-primary" type="submit" data-submit>{f.submit}</button>
+    </div>
+
+    <div class="form-status form-status-error" role="alert" data-status-error hidden>
+      <strong>{f.errorTitle}</strong>
+      <p>{f.errorBody} <a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a>.</p>
+    </div>
+  </form>
+
+  <div class="form-status form-status-success" role="status" tabindex="-1" data-status-success hidden>
+    <strong>{f.successTitle}</strong>
+    <p>{f.successBody}</p>
+  </div>
+</div>
+
+<script>
+  type Messages = Record<string, string>;
+  type Limits = Record<string, number>;
+
+  // Deliberately simple: one "@", a dot in the domain, no spaces.
+  const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  const PHONE_PATTERN = /^[0-9+()\-.\s]{7,30}$/;
+
+  function setupForm(form: HTMLFormElement) {
+    const messages: Messages = JSON.parse(form.dataset.messages ?? '{}');
+    const limits: Limits = JSON.parse(form.dataset.limits ?? '{}');
+    const submit = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const summary = form.querySelector<HTMLElement>('[data-error-summary]')!;
+    const statusError = form.querySelector<HTMLElement>('[data-status-error]')!;
+    const statusSuccess = form.parentElement!.querySelector<HTMLElement>('[data-status-success]')!;
+    let submitting = false;
+
+    // Use our own accessible messages instead of browser bubbles.
+    form.noValidate = true;
+
+    const field = (name: string) =>
+      form.elements.namedItem(name) as HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement | null;
+    const value = (name: string) => (field(name)?.value ?? '').trim();
+
+    function validate(): Record<string, string> {
+      const errors: Record<string, string> = {};
+      const name = value('full_name');
+      if (name.length < 2) errors.full_name = messages.fullName;
+      else if (name.length > limits.name) errors.full_name = messages.tooLong;
+
+      if (value('company').length > limits.company) errors.company = messages.tooLong;
+
+      const email = value('email');
+      if (!EMAIL_PATTERN.test(email) || email.length > limits.email) errors.email = messages.email;
+
+      const phone = value('phone');
+      if (phone && !PHONE_PATTERN.test(phone)) errors.phone = messages.phone;
+
+      if (value('country').length > limits.country) errors.country = messages.tooLong;
+
+      if (!value('inquiry_type')) errors.inquiry_type = messages.inquiryType;
+
+      const message = value('message');
+      if (message.length < limits.messageMin || message.length > limits.messageMax) errors.message = messages.message;
+
+      const consent = field('privacy_consent') as HTMLInputElement | null;
+      if (!consent?.checked) errors.privacy_consent = messages.consent;
+
+      return errors;
+    }
+
+    function showErrors(errors: Record<string, string>) {
+      form.querySelectorAll<HTMLElement>('[data-error-for]').forEach((el) => {
+        const name = el.dataset.errorFor!;
+        const input = field(name);
+        const message = errors[name] ?? '';
+        el.textContent = message;
+        if (input) {
+          if (message) input.setAttribute('aria-invalid', 'true');
+          else input.removeAttribute('aria-invalid');
+        }
+      });
+      summary.hidden = Object.keys(errors).length === 0;
+    }
+
+    // Re-validate a field once the user has corrected it.
+    form.addEventListener('input', (event) => {
+      const target = event.target as HTMLInputElement;
+      if (target.getAttribute('aria-invalid') === 'true') {
+        const errors = validate();
+        const el = form.querySelector<HTMLElement>(`[data-error-for="${target.name}"]`);
+        if (el && !errors[target.name]) {
+          el.textContent = '';
+          target.removeAttribute('aria-invalid');
+        }
+      }
+    });
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (submitting) return;
+
+      statusError.hidden = true;
+      const errors = validate();
+      showErrors(errors);
+      const firstInvalid = Object.keys(errors)[0];
+      if (firstInvalid) {
+        field(firstInvalid)?.focus();
+        return;
+      }
+
+      submitting = true;
+      submit.disabled = true;
+      submit.textContent = messages.sending;
+      form.setAttribute('aria-busy', 'true');
+
+      try {
+        const body = new URLSearchParams();
+        new FormData(form).forEach((v, k) => body.append(k, typeof v === 'string' ? v.trim() : ''));
+        const response = await fetch(form.getAttribute('action') ?? '/', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: body.toString(),
+        });
+        if (!response.ok) throw new Error(`Submission failed with status ${response.status}`);
+
+        // Netlify accepted the submission: only now show success.
+        form.reset();
+        form.hidden = true;
+        statusSuccess.hidden = false;
+        statusSuccess.focus();
+      } catch (error) {
+        console.error(error);
+        statusError.hidden = false;
+        statusError.scrollIntoView({ block: 'nearest' });
+      } finally {
+        submitting = false;
+        submit.disabled = false;
+        submit.textContent = messages.submit;
+        form.removeAttribute('aria-busy');
+      }
+    });
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form[data-inquiry-form]').forEach(setupForm);
+</script>
+
+<style>
+  .inquiry-form {
+    background: var(--color-background);
+    border: 1px solid var(--color-border);
+    border-top: 2px solid var(--color-gold);
+    padding: clamp(1.5rem, 4vw, 2.5rem);
+    border-radius: var(--radius);
+  }
+
+  .form-title {
+    font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .form-intro {
+    color: var(--color-text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* Hidden from people (works in both LTR and RTL without causing overflow). */
+  .honeypot {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .inquiry-form {
+    position: relative;
+  }
+
+  .field-grid {
+    display: grid;
+    gap: 1.25rem 1.5rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  }
+
+  .field-full {
+    grid-column: 1 / -1;
+  }
+
+  label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.4rem;
+    color: var(--color-navy);
+  }
+
+  .req,
+  .opt {
+    font-weight: 400;
+    font-size: 0.8rem;
+    margin-inline-start: 0.35rem;
+    color: var(--color-text-muted);
+  }
+
+  .req {
+    color: var(--color-gold-deep);
+  }
+
+  input:not([type='checkbox']),
+  select,
+  textarea {
+    display: block;
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.85rem;
+    font: inherit;
+    font-size: 1rem;
+    color: var(--color-text);
+    background: #fff;
+    border: 1px solid #b9b3a6;
+    border-radius: var(--radius);
+    transition: border-color 0.2s ease;
+  }
+
+  /* Keep LTR fields (email, phone) aligned with the RTL layout. */
+  :global([dir='rtl']) input[dir='ltr'] {
+    text-align: right;
+  }
+
+  textarea {
+    resize: vertical;
+    min-height: 10rem;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    border-color: var(--color-navy);
+  }
+
+  [aria-invalid='true'] {
+    border-color: var(--color-error) !important;
+    background: var(--color-error-bg) !important;
+  }
+
+  .field-hint {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+    margin: 0.35rem 0 0;
+  }
+
+  .field-error {
+    font-size: 0.875rem;
+    color: var(--color-error);
+    margin: 0.35rem 0 0;
+    font-weight: 600;
+  }
+
+  .field-error:empty {
+    display: none;
+  }
+
+  .field-check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0 0.75rem;
+    align-items: start;
+  }
+
+  .field-check input {
+    width: 1.35rem;
+    height: 1.35rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--color-navy);
+  }
+
+  .field-check label {
+    font-weight: 400;
+    color: var(--color-text);
+  }
+
+  .field-check .field-error {
+    grid-column: 2;
+  }
+
+  .form-actions {
+    margin-top: 1.75rem;
+  }
+
+  .form-actions .btn {
+    min-width: 12rem;
+  }
+
+  .form-error-summary {
+    margin-bottom: 1.25rem;
+    padding: 0.85rem 1rem;
+    border-inline-start: 3px solid var(--color-error);
+    background: var(--color-error-bg);
+    color: var(--color-error);
+    font-weight: 600;
+  }
+
+  .form-error-summary p {
+    margin: 0;
+  }
+
+  .form-status {
+    margin-top: 1.5rem;
+    padding: 1.25rem 1.5rem;
+    border-radius: var(--radius);
+  }
+
+  .form-status p {
+    margin: 0.35rem 0 0;
+  }
+
+  .form-status-error {
+    background: var(--color-error-bg);
+    border-inline-start: 3px solid var(--color-error);
+    color: var(--color-error);
+  }
+
+  .form-status-error a {
+    color: var(--color-error);
+  }
+
+  .form-status-success {
+    margin-top: 0;
+    background: var(--color-success-bg);
+    border: 1px solid var(--color-success);
+    border-inline-start-width: 4px;
+    color: var(--color-success);
+    font-size: 1.05rem;
+  }
+
+  .form-status-success:focus {
+    outline: 3px solid var(--color-focus);
+  }
+
+  [hidden] {
+    display: none !important;
+  }
+</style>

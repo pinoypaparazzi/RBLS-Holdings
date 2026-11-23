@@ -1,0 +1,16 @@
+---
+// Language-specific "page not found" page, served by Netlify with a real
+// 404 status for missing URLs under /en/, /zh-cn/ and /ar/ (netlify.toml).
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import NotFound from '../../components/NotFound.astro';
+import { getDict, langStaticPaths, type Lang } from '../../i18n';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+---
+
+<BaseLayout lang={lang} path="/404/" title={t.notFound.metaTitle} description={t.notFound.body} noindex>
+  <NotFound lang={lang} />
+</BaseLayout>

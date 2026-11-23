@@ -1,0 +1,105 @@
+---
+// Address, telephone and email, taken from src/config/site.ts.
+import { SITE } from '../config/site';
+import { getDict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  variant?: 'light' | 'dark';
+}
+
+const { lang, variant = 'light' } = Astro.props;
+const t = getDict(lang);
+---
+
+<dl class:list={['contact-details', variant]}>
+  <div>
+    <dt>{t.contact.addressLabel}</dt>
+    <dd>
+      <address lang="en" dir="ltr">
+        {SITE.address.lines.map((line) => <span>{line}</span>)}
+      </address>
+    </dd>
+  </div>
+  <div>
+    <dt>{t.contact.phoneLabel}</dt>
+    <dd>
+      <a href={`tel:${SITE.phone.tel}`} dir="ltr">{SITE.phone.vanity}</a>
+      <span class="secondary" dir="ltr">{SITE.phone.numeric} · {SITE.phone.international}</span>
+    </dd>
+  </div>
+  <div>
+    <dt>{t.contact.emailLabel}</dt>
+    <dd><a href={`mailto:${SITE.email}`} dir="ltr">{SITE.email}</a></dd>
+  </div>
+</dl>
+
+<style>
+  .contact-details {
+    display: grid;
+    gap: 1.25rem;
+    margin: 0;
+  }
+
+  dt {
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--color-gold-deep);
+    margin-bottom: 0.2rem;
+  }
+
+  :global(:lang(ar)) dt,
+  :global(:lang(zh-CN)) dt {
+    letter-spacing: 0;
+    text-transform: none;
+    font-size: 0.875rem;
+  }
+
+  dd {
+    margin: 0;
+  }
+
+  address {
+    font-style: normal;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Keep LTR address text aligned with the surrounding RTL layout. */
+  :global([dir='rtl']) address,
+  :global([dir='rtl']) .secondary {
+    text-align: right;
+  }
+
+  .secondary {
+    display: block;
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+  }
+
+  a {
+    font-weight: 600;
+    text-decoration: none;
+    border-bottom: 1px solid var(--color-gold);
+    unicode-bidi: isolate;
+  }
+
+  .dark dt {
+    color: var(--color-gold);
+  }
+
+  .dark dd,
+  .dark .secondary {
+    color: var(--color-text-on-dark-muted);
+  }
+
+  .dark a {
+    color: var(--color-ivory);
+  }
+
+  .dark a:hover {
+    color: var(--color-gold-light);
+  }
+</style>

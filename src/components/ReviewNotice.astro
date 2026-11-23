@@ -1,0 +1,29 @@
+---
+// Shows an honest "draft / pending review" notice while `approved` is false.
+// Approval switches live in src/config/site.ts (REVIEW).
+import { getDict, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  approved: boolean;
+  text: string;
+}
+
+const { lang, approved, text } = Astro.props;
+const t = getDict(lang);
+---
+
+{
+  !approved && (
+    <div class="notice review-notice" role="note">
+      <strong>{t.review.label}</strong>
+      <p>{text}</p>
+    </div>
+  )
+}
+
+<style>
+  .review-notice {
+    margin-bottom: 2rem;
+  }
+</style>

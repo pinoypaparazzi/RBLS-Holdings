@@ -1,0 +1,92 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import ContactDetails from '../../../components/ContactDetails.astro';
+import ContactForm from '../../../components/ContactForm.astro';
+import { getDict, langStaticPaths, localePath, type Lang } from '../../../i18n';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+const c = t.contact;
+
+const breadcrumbs = [{ label: t.nav.home, href: localePath(lang, '/') }, { label: c.metaTitle }];
+---
+
+<BaseLayout lang={lang} path="/contact/" title={c.metaTitle} description={c.metaDescription} breadcrumbs={breadcrumbs}>
+  <PageHero lang={lang} eyebrow={c.eyebrow} title={c.heading} lead={c.lead} breadcrumbs={breadcrumbs} />
+
+  <section class="section section-surface">
+    <div class="container contact-layout">
+      <div id="inquiry" class="form-column">
+        <ContactForm lang={lang} />
+      </div>
+
+      <aside class="contact-aside">
+        <div class="aside-block">
+          <h2>{c.detailsTitle}</h2>
+          <ContactDetails lang={lang} />
+        </div>
+        <div class="aside-block">
+          <h2>{c.nextTitle}</h2>
+          <p>{c.nextBody}</p>
+        </div>
+        <div class="notice" role="note">
+          <strong>{c.jobseekerTitle}</strong>
+          <p>{c.jobseekerBody}</p>
+        </div>
+      </aside>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  // Pre-select the inquiry type when arriving from a sector page
+  // (e.g. /en/contact/?type=Real%20Estate). Only known option values apply.
+  const type = new URLSearchParams(window.location.search).get('type');
+  if (type) {
+    document.querySelectorAll<HTMLSelectElement>('select[name="inquiry_type"]').forEach((select) => {
+      if ([...select.options].some((option) => option.value === type)) select.value = type;
+    });
+  }
+</script>
+
+<style>
+  .contact-layout {
+    display: grid;
+    gap: 2.5rem;
+    align-items: start;
+  }
+
+  @media (min-width: 62em) {
+    .contact-layout {
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+      gap: 4rem;
+    }
+  }
+
+  .form-column {
+    scroll-margin-top: calc(var(--header-height) + 1rem);
+  }
+
+  .contact-aside {
+    display: grid;
+    gap: 2rem;
+  }
+
+  .aside-block h2 {
+    font-size: 1.35rem;
+    margin-bottom: 1rem;
+  }
+
+  .aside-block p {
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+
+  .aside-block + .aside-block {
+    border-top: 1px solid var(--color-border);
+    padding-top: 2rem;
+  }
+</style>

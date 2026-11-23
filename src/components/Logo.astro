@@ -1,0 +1,39 @@
+---
+// The official RBLS HOLDINGS emblem, displayed from the original artwork.
+// Astro generates resized WebP copies; the source file is never altered.
+// The emblem is square, so width and height are always equal (no stretching).
+import { Image } from 'astro:assets';
+import { emblem } from '../lib/brand';
+
+interface Props {
+  /** Display size in CSS pixels (square). */
+  size: number;
+  alt: string;
+  loading?: 'eager' | 'lazy';
+  class?: string;
+}
+
+const { size, alt, loading = 'lazy', class: className } = Astro.props;
+---
+
+<Image
+  src={emblem}
+  alt={alt}
+  width={size}
+  height={size}
+  densities={[1, 2]}
+  format="webp"
+  quality={85}
+  loading={loading}
+  decoding="async"
+  fetchpriority={loading === 'eager' ? 'high' : undefined}
+  class:list={['logo', className]}
+/>
+
+<style>
+  .logo {
+    object-fit: contain;
+    aspect-ratio: 1 / 1;
+    flex-shrink: 0;
+  }
+</style>

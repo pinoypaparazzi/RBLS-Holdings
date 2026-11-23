@@ -1,0 +1,80 @@
+---
+// Simple line icons for the business sectors (decorative, hidden from
+// screen readers). Drawn for this site; they are not part of the logo.
+import type { SectorSlug } from '../config/sectors';
+
+interface Props {
+  name: SectorSlug;
+  class?: string;
+}
+
+const { name, class: className } = Astro.props;
+---
+
+<svg
+  class:list={['sector-icon', className]}
+  viewBox="0 0 48 48"
+  fill="none"
+  stroke="currentColor"
+  stroke-width="1.5"
+  stroke-linecap="round"
+  stroke-linejoin="round"
+  aria-hidden="true"
+  focusable="false"
+>
+  {
+    name === 'energy-infrastructure' && (
+      <>
+        <ellipse cx="17" cy="16" rx="10" ry="3.5" />
+        <path d="M7 16v18c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5V16" />
+        <path d="M7 25c0 1.9 4.5 3.5 10 3.5s10-1.6 10-3.5" />
+        <path d="M27 30h8v-9h6v16" />
+        <path d="M4 41h40" />
+      </>
+    )
+  }
+  {
+    name === 'workforce-solutions' && (
+      <>
+        <circle cx="17" cy="15" r="5" />
+        <circle cx="32" cy="17" r="4" />
+        <path d="M7 38v-4a9 9 0 0 1 18 0v4" />
+        <path d="M27 38v-3a7 7 0 0 1 13.5-2.5" />
+        <path d="M4 41h40" />
+      </>
+    )
+  }
+  {
+    name === 'trading-supply-chain' && (
+      <>
+        <path d="M6 30h36l-4 8H10z" />
+        <rect x="11" y="21" width="8" height="9" />
+        <rect x="19" y="21" width="8" height="9" />
+        <rect x="15" y="12" width="8" height="9" />
+        <path d="M31 30V14l7 4" />
+        <path d="M4 42c3 0 3-1.5 6-1.5s3 1.5 6 1.5 3-1.5 6-1.5 3 1.5 6 1.5 3-1.5 6-1.5 3 1.5 6 1.5" />
+      </>
+    )
+  }
+  {
+    name === 'real-estate' && (
+      <>
+        <path d="M8 41V15l12-6v32" />
+        <path d="M20 41V19h14v22" />
+        <path d="M34 41V27h7v14" />
+        <path d="M12 18h4M12 24h4M12 30h4M24 24h6M24 30h6M24 36h6" />
+        <path d="M4 41h40" />
+      </>
+    )
+  }
+  {
+    name === 'other-investments' && (
+      <>
+        <circle cx="24" cy="24" r="16" />
+        <circle cx="24" cy="24" r="9" />
+        <path d="M24 4v6M24 38v6M4 24h6M38 24h6" />
+        <circle cx="24" cy="24" r="2" />
+      </>
+    )
+  }
+</svg>

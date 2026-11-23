@@ -1,0 +1,109 @@
+---
+// Proposed mission and vision. Shown with a "proposed" notice until
+// REVIEW.missionVisionApproved is set to true in src/config/site.ts.
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/PageHero.astro';
+import ReviewNotice from '../../components/ReviewNotice.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { REVIEW } from '../../config/site';
+import { getDict, langStaticPaths, localePath, type Lang } from '../../i18n';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+const m = t.missionVision;
+
+const breadcrumbs = [
+  { label: t.nav.home, href: localePath(lang, '/') },
+  { label: t.nav.about, href: localePath(lang, '/about/') },
+  { label: m.metaTitle },
+];
+---
+
+<BaseLayout lang={lang} path="/mission-vision/" title={m.metaTitle} description={m.metaDescription} breadcrumbs={breadcrumbs}>
+  <PageHero lang={lang} eyebrow={m.eyebrow} title={m.heading} lead={m.lead} breadcrumbs={breadcrumbs} />
+
+  <section class="section">
+    <div class="container">
+      <div class="notice-wrap">
+        <ReviewNotice lang={lang} approved={REVIEW.missionVisionApproved} text={t.review.missionVision} />
+      </div>
+      <div class="statements">
+        <article class="statement">
+          <h2>{m.missionLabel}</h2>
+          <p>{m.mission}</p>
+        </article>
+        <article class="statement">
+          <h2>{m.visionLabel}</h2>
+          <p>{m.vision}</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <div class="section-header">
+        <h2>{m.valuesTitle}</h2>
+      </div>
+      <ul class="grid grid-3 values" role="list">
+        {
+          t.home.principles.map((item) => (
+            <li class="card">
+              <h3>{item.title}</h3>
+              <p>{item.text}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title={t.home.ctaTitle} body={t.home.ctaBody} buttonLabel={t.home.ctaButton} href={localePath(lang, '/contact/')} />
+</BaseLayout>
+
+<style>
+  .notice-wrap {
+    max-width: var(--max-width-text);
+  }
+
+  .statements {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr));
+  }
+
+  .statement {
+    background: var(--color-navy);
+    color: var(--color-ivory);
+    padding: clamp(2rem, 5vw, 3.25rem);
+    border-top: 2px solid var(--color-gold);
+  }
+
+  .statement h2 {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--color-gold);
+  }
+
+  :global(:lang(ar)) .statement h2,
+  :global(:lang(zh-CN)) .statement h2 {
+    letter-spacing: 0;
+    font-size: 1rem;
+  }
+
+  .statement p {
+    font-family: var(--font-heading);
+    font-size: clamp(1.3rem, 2.4vw, 1.7rem);
+    line-height: 1.5;
+    margin: 0;
+  }
+
+  .values p {
+    color: var(--color-text-muted);
+  }
+</style>

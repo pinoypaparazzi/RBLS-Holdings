@@ -1,0 +1,13 @@
+---
+// Site-wide "page not found" page (dist/404.html). Netlify serves it with
+// a 404 status for any missing URL outside the language folders.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import NotFound from '../components/NotFound.astro';
+import { getDict } from '../i18n';
+
+const t = getDict('en');
+---
+
+<BaseLayout lang="en" path="/404/" title={t.notFound.metaTitle} description={t.notFound.body} noindex>
+  <NotFound lang="en" />
+</BaseLayout>

@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import SectorIcon from '../../../components/SectorIcon.astro';
+import { SECTOR_SLUGS, type SectorSlug } from '../../../config/sectors';
+import { LOCALES, getDict, localePath, type Lang } from '../../../i18n';
+
+export function getStaticPaths() {
+  return LOCALES.flatMap((lang) => SECTOR_SLUGS.map((sector) => ({ params: { lang, sector } })));
+}
+
+const lang = Astro.params.lang as Lang;
+const slug = Astro.params.sector as SectorSlug;
+const t = getDict(lang);
+const s = t.sectors;
+const item = s.items[slug];
+
+// The English option value used by the contact form for this sector.
+const inquiryValueBySector: Record<SectorSlug, string> = {
+  'energy-infrastructure': 'Energy & Infrastructure',
+  'workforce-solutions': 'Workforce Solutions',
+  'trading-supply-chain': 'Trading & Supply Chain',
+  'real-estate': 'Real Estate',
+  'other-investments': 'Investment or Strategic Partnership',
+};
+
+const breadcrumbs = [
+  { label: t.nav.home, href: localePath(lang, '/') },
+  { label: s.metaTitle, href: localePath(lang, '/sectors/') },
+  { label: item.name },
+];
+
+const others = SECTOR_SLUGS.filter((other) => other !== slug);
+const contactHref = `${localePath(lang, '/contact/')}?type=${encodeURIComponent(inquiryValueBySector[slug])}#inquiry`;
+---
+
+<BaseLayout lang={lang} path={`/sectors/${slug}/`} title={item.name} description={item.metaDescription} breadcrumbs={breadcrumbs}>
+  <PageHero lang={lang} eyebrow={s.eyebrow} title={item.name} lead={item.short} breadcrumbs={breadcrumbs} />
+
+  <section class="section">
+    <div class="container sector-layout">
+      <div class="prose">
+        {item.intro.map((p, i) => <p class:list={{ lead: i === 0 }}>{p}</p>)}
+
+        <h2>{s.areasLabel}</h2>
+        <ul class="check-list">
+          {item.areas.map((area) => <li>{area}</li>)}
+        </ul>
+
+        <h2>{s.approachLabel}</h2>
+        <p>{item.approach}</p>
+
+        <div class="notice sector-note" role="note">
+          <strong>{s.noteLabel}</strong>
+          <p>{item.note}</p>
+        </div>
+      </div>
+
+      <aside class="sector-aside">
+        <div class="aside-card">
+          <SectorIcon name={slug} class="aside-icon" />
+          <h2>{s.ctaTitle}</h2>
+          <p>{s.ctaBody}</p>
+          <a class="btn btn-gold" href={contactHref}>{s.ctaButton}</a>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section-surface">
+    <div class="container">
+      <h2>{s.otherSectors}</h2>
+      <ul class="grid grid-2 other-sectors" role="list">
+        {
+          others.map((other) => (
+            <li>
+              <a class="card card-link other-card" href={localePath(lang, `/sectors/${other}/`)}>
+                <SectorIcon name={other} class="card-icon" />
+                <div>
+                  <h3>{s.items[other].name}</h3>
+                  <p>{s.items[other].short}</p>
+                </div>
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .sector-layout {
+    display: grid;
+    gap: 3rem;
+    align-items: start;
+  }
+
+  @media (min-width: 60em) {
+    .sector-layout {
+      grid-template-columns: minmax(0, 1fr) 22rem;
+      gap: 5rem;
+    }
+
+    .sector-aside {
+      position: sticky;
+      top: calc(var(--header-height) + 1.5rem);
+    }
+  }
+
+  .sector-note {
+    margin-top: 2.5rem;
+  }
+
+  .aside-card {
+    background: var(--color-navy);
+    color: var(--color-text-on-dark-muted);
+    padding: 2rem;
+    border-top: 2px solid var(--color-gold);
+  }
+
+  .aside-card h2 {
+    color: var(--color-ivory);
+    font-size: 1.4rem;
+  }
+
+  .aside-card :global(.aside-icon) {
+    width: 3rem;
+    height: 3rem;
+    color: var(--color-gold);
+    margin-bottom: 1.25rem;
+  }
+
+  .other-sectors {
+    list-style: none;
+    margin: 2rem 0 0;
+    padding: 0;
+  }
+
+  .other-sectors > li {
+    display: flex;
+  }
+
+  .other-card {
+    width: 100%;
+    flex-direction: row;
+    gap: 1.25rem;
+    align-items: flex-start;
+  }
+
+  .other-card :global(.card-icon) {
+    flex-shrink: 0;
+    margin: 0;
+  }
+
+  .other-card p {
+    color: var(--color-text-muted);
+    margin: 0;
+    font-size: 0.95rem;
+  }
+</style>

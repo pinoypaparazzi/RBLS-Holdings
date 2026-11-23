@@ -1,0 +1,155 @@
+---
+// Shared page shell: <head> (SEO, social, structured data), header, footer.
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import type { Crumb } from '../components/Breadcrumbs.astro';
+import type { LangLink } from '../components/LanguageSwitcher.astro';
+import { SITE } from '../config/site';
+import { LOCALES, LOCALE_META, getDict, localePath, type Lang } from '../i18n';
+import { getBrandImages } from '../lib/brand';
+import { organizationSchema } from '../lib/schema';
+
+interface Props {
+  lang: Lang;
+  /** Language-neutral path, e.g. "/about/". */
+  path: string;
+  title: string;
+  description: string;
+  /** When true, `title` is used as-is instead of "Title | RBLS HOLDINGS". */
+  titleIsFull?: boolean;
+  breadcrumbs?: Crumb[];
+  noindex?: boolean;
+  /** Languages this page exists in (defaults to all). */
+  availableLangs?: readonly Lang[];
+  /** Where the language switcher points for languages this page lacks. */
+  fallbackPath?: string;
+  ogType?: 'website' | 'article';
+  jsonLd?: Record<string, unknown>[];
+}
+
+const {
+  lang,
+  path,
+  title,
+  description,
+  titleIsFull = false,
+  breadcrumbs,
+  noindex = false,
+  availableLangs = LOCALES,
+  fallbackPath = '/',
+  ogType = 'website',
+  jsonLd = [],
+} = Astro.props;
+
+const t = getDict(lang);
+const meta = LOCALE_META[lang];
+const fullTitle = titleIsFull ? title : `${title} | ${SITE.name}`;
+const absolute = (p: string) => new URL(p, SITE.url).href;
+const canonicalUrl = absolute(localePath(lang, path));
+
+const alternates = availableLangs.map((code) => ({
+  hreflang: LOCALE_META[code].hreflang,
+  href: absolute(localePath(code, path)),
+}));
+if (availableLangs.includes('en')) {
+  alternates.push({ hreflang: 'x-default', href: absolute(localePath('en', path)) });
+}
+
+const langLinks = Object.fromEntries(
+  LOCALES.map((code) => [
+    code,
+    availableLangs.includes(code)
+      ? { href: localePath(code, path) }
+      : { href: localePath(code, fallbackPath), note: t.nav.articleEnglishOnly },
+  ]),
+) as Record<Lang, LangLink>;
+
+const { favicon, appleTouch, social } = await getBrandImages();
+const socialImage = absolute(social.src);
+
+const structuredData: Record<string, unknown>[] = [...jsonLd];
+if (breadcrumbs && breadcrumbs.length > 1) {
+  structuredData.push({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: breadcrumbs.map((crumb, index) => ({
+      '@type': 'ListItem',
+      position: index + 1,
+      name: crumb.label,
+      item: crumb.href ? absolute(crumb.href) : canonicalUrl,
+    })),
+  });
+}
+if (path === '/' && !noindex) {
+  structuredData.push(organizationSchema(absolute(social.src)), {
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    name: SITE.name,
+    url: absolute(localePath(lang, '/')),
+    inLanguage: meta.hreflang,
+  });
+}
+
+// Escape "<" so JSON can never close the <script> element early.
+const toJson = (data: unknown) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+const googleVerification = import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION;
+---
+
+<!doctype html>
+<html lang={meta.htmlLang} dir={meta.dir} class="no-js">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow'} />
+    {!noindex && <link rel="canonical" href={canonicalUrl} />}
+    {!noindex && alternates.map((alt) => <link rel="alternate" hreflang={alt.hreflang} href={alt.href} />)}
+
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:locale" content={meta.ogLocale} />
+    {
+      availableLangs
+        .filter((code) => code !== lang)
+        .map((code) => <meta property="og:locale:alternate" content={LOCALE_META[code].ogLocale} />)
+    }
+    <meta property="og:image" content={socialImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
+    <meta property="og:image:alt" content={t.common.logoAlt} />
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={socialImage} />
+
+    <meta name="theme-color" content="#101F32" />
+    <link rel="icon" type="image/png" sizes="48x48" href={favicon.src} />
+    <link rel="apple-touch-icon" sizes="180x180" href={appleTouch.src} />
+    {googleVerification && <meta name="google-site-verification" content={googleVerification} />}
+
+    <script is:inline>
+      document.documentElement.classList.replace('no-js', 'js');
+    </script>
+    {structuredData.map((data) => <script type="application/ld+json" set:html={toJson(data)} />)}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t.nav.skip}</a>
+    <Header lang={lang} path={path} langLinks={langLinks} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} langLinks={langLinks} />
+  </body>
+</html>
+
+<style>
+  main:focus {
+    outline: none;
+  }
+</style>

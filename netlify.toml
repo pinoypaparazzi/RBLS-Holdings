@@ -1,0 +1,63 @@
+# Netlify build settings for the RBLS HOLDINGS static site.
+# No Netlify site has been created yet. This file is used once the
+# repository is connected to one.
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro 7 needs Node 22.23.4 or newer. 24 is an LTS release.
+  NODE_VERSION = "24"
+
+# ---------- Redirects ----------
+
+# The home page lives at /en/ (English is the default language).
+[[redirects]]
+  from = "/"
+  to = "/en/"
+  status = 301
+  force = true
+
+# Missing pages inside a language folder show that language's 404 page
+# with a real 404 status. (Rules apply only when no file matches.)
+[[redirects]]
+  from = "/zh-cn/*"
+  to = "/zh-cn/404/"
+  status = 404
+
+[[redirects]]
+  from = "/ar/*"
+  to = "/ar/404/"
+  status = 404
+
+[[redirects]]
+  from = "/en/*"
+  to = "/en/404/"
+  status = 404
+
+# Everything else falls back to /404.html automatically.
+
+# ---------- Headers ----------
+
+# Baseline security headers for every page. A Content-Security-Policy
+# can be added once all scripts and third-party embeds are final.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    X-Frame-Options = "DENY"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+
+# The form confirmation and 404 pages should never be indexed.
+[[headers]]
+  for = "/*/contact/received/*"
+  [headers.values]
+    X-Robots-Tag = "noindex"
+
+# Built assets have hashed file names, so they can be cached for a year.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

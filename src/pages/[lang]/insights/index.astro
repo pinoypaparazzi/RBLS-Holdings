@@ -1,0 +1,130 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import PageHero from '../../../components/PageHero.astro';
+import { getDict, langStaticPaths, localePath, type Lang } from '../../../i18n';
+import { formatDate, getArticlesForLang, readingMinutes } from '../../../lib/insights';
+
+export const getStaticPaths = langStaticPaths;
+
+const lang = Astro.params.lang as Lang;
+const t = getDict(lang);
+const ins = t.insights;
+
+const items = await getArticlesForLang(lang);
+const own = items.filter((item) => !item.isFallback);
+const fallback = items.filter((item) => item.isFallback);
+
+const breadcrumbs = [{ label: t.nav.home, href: localePath(lang, '/') }, { label: ins.metaTitle }];
+---
+
+<BaseLayout lang={lang} path="/insights/" title={ins.metaTitle} description={ins.metaDescription} breadcrumbs={breadcrumbs}>
+  <PageHero lang={lang} eyebrow={ins.eyebrow} title={ins.heading} lead={ins.lead} breadcrumbs={breadcrumbs} />
+
+  <section class="section">
+    <div class="container">
+      {items.length === 0 && <p class="lead">{ins.empty}</p>}
+
+      {
+        [own, fallback].map(
+          (group, groupIndex) =>
+            group.length > 0 && (
+              <div class="article-group">
+                {groupIndex === 1 && ins.englishOnlyNote && <p class="notice">{ins.englishOnlyNote}</p>}
+                <ul class="article-list" role="list">
+                  {group.map(({ article, isFallback }) => {
+                    const data = article.entry.data;
+                    const minutes = readingMinutes(article.entry.body, article.lang);
+                    return (
+                      <li class="article-item">
+                        <div class="article-meta">
+                          <span class="tag">{ins.categories[data.category]}</span>
+                          {isFallback && <span class="badge">{ins.englishOnlyBadge}</span>}
+                        </div>
+                        <h2 lang={isFallback ? 'en' : undefined} dir={isFallback ? 'ltr' : undefined}>
+                          <a href={localePath(article.lang, `/insights/${article.slug}/`)} hreflang={isFallback ? 'en' : undefined}>
+                            {data.title}
+                          </a>
+                        </h2>
+                        <p lang={isFallback ? 'en' : undefined} dir={isFallback ? 'ltr' : undefined}>
+                          {data.description}
+                        </p>
+                        <p class="article-sub">
+                          {data.datePublished && (
+                            <>
+                              <time datetime={data.datePublished.toISOString()}>{formatDate(data.datePublished, lang)}</time>
+                              <span aria-hidden="true"> · </span>
+                            </>
+                          )}
+                          <span>
+                            {minutes} {ins.minRead}
+                          </span>
+                        </p>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ),
+        )
+      }
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .article-group + .article-group {
+    margin-top: 3rem;
+  }
+
+  .article-group > .notice {
+    max-width: var(--max-width-text);
+    margin-bottom: 1rem;
+  }
+
+  .article-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .article-item {
+    padding-block: 2rem;
+    border-bottom: 1px solid var(--color-border);
+    max-width: 52rem;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 0.6rem;
+  }
+
+  h2 {
+    font-size: clamp(1.4rem, 2.6vw, 1.8rem);
+    margin-bottom: 0.6rem;
+  }
+
+  h2 a {
+    text-decoration: none;
+  }
+
+  h2 a:hover {
+    text-decoration: underline;
+  }
+
+  /* English titles inside an RTL page still align with the page edge. */
+  :global([dir='rtl']) [dir='ltr'] {
+    text-align: right;
+  }
+
+  .article-item p {
+    color: var(--color-text-muted);
+  }
+
+  .article-sub {
+    font-size: 0.875rem;
+    margin: 0;
+  }
+</style>

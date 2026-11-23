@@ -1,0 +1,49 @@
+---
+// Shared body of the 404 pages (site-wide and per language).
+import PageHero from './PageHero.astro';
+import { getDict, localePath, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+}
+
+const { lang } = Astro.props;
+const t = getDict(lang);
+const n = t.notFound;
+
+const links = [
+  { label: t.nav.about, path: '/about/' },
+  { label: t.nav.sectors, path: '/sectors/' },
+  { label: t.nav.chairman, path: '/chairman/' },
+  { label: t.nav.insights, path: '/insights/' },
+  { label: t.nav.contact, path: '/contact/' },
+];
+---
+
+<PageHero lang={lang} eyebrow={n.eyebrow} title={n.heading} lead={n.body} />
+<section class="section">
+  <div class="container">
+    <a class="btn btn-primary" href={localePath(lang, '/')}>{n.home}</a>
+    <h2 class="suggest-title">{n.suggestions}</h2>
+    <ul class="check-list suggestions">
+      {
+        links.map((link) => (
+          <li>
+            <a href={localePath(lang, link.path)}>{link.label}</a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<style>
+  .suggest-title {
+    font-size: 1.3rem;
+    margin-top: 3rem;
+  }
+
+  .suggestions {
+    max-width: 24rem;
+  }
+</style>
