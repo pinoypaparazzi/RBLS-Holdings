@@ -86,7 +86,7 @@ export const en = {
     sectorsEyebrow: 'Business sectors',
     sectorsTitle: 'Our intended areas of focus',
     sectorsLead:
-      'RBLS HOLDINGS is exploring opportunities in five areas. Each is an intended focus under development, not an existing operation.',
+      'RBLS HOLDINGS is exploring opportunities in six areas. Each is an intended focus under development, not an existing operation.',
     principlesEyebrow: 'Our approach',
     principlesTitle: 'Principles that guide our decisions',
     principles: [
@@ -278,10 +278,10 @@ export const en = {
   sectors: {
     metaTitle: 'Business Sectors',
     metaDescription:
-      'The intended business sectors of RBLS HOLDINGS: energy and infrastructure, workforce solutions, trading and supply chain, real estate, and other investments.',
+      'The intended business sectors of RBLS HOLDINGS: energy and infrastructure, renewable energy and solar, workforce solutions, trading and supply chain, real estate, and other investments.',
     eyebrow: 'Business sectors',
     heading: 'Business Sectors',
-    lead: 'RBLS HOLDINGS intends to focus on five areas. The pages below describe the kinds of opportunities the company is exploring. They do not describe existing operations, assets, or licences.',
+    lead: 'RBLS HOLDINGS intends to focus on six areas. The pages below describe the kinds of opportunities the company is exploring. They do not describe existing operations, assets, or licences.',
     areasLabel: 'Areas of interest',
     approachLabel: 'Our approach',
     noteLabel: 'Please note',
@@ -311,6 +311,27 @@ export const en = {
         approach:
           'Energy infrastructure is capital-intensive, long-lived, and closely regulated. We expect to work with experienced technical and operating partners, and to evaluate safety, environmental impact, permitting, and long-term demand before considering any commitment.',
         note: 'RBLS HOLDINGS does not currently own or operate any oil depot, storage terminal, refinery, or other energy facility. Any project would be subject to due diligence and to the permits and approvals required by the Department of Energy, environmental regulators, and local authorities.',
+      },
+      'renewable-energy-solar': {
+        name: 'Renewable Energy & Solar',
+        short:
+          'Exploring opportunities in solar energy, renewable power generation, energy efficiency, and related sustainable infrastructure.',
+        metaDescription:
+          'RBLS HOLDINGS is exploring renewable energy opportunities in the Philippines, including solar power, renewable generation, energy efficiency, and sustainable infrastructure.',
+        intro: [
+          'The Philippines has strong solar resources and growing demand for electricity, and national policy encourages greater use of renewable energy. Solar and other renewable technologies can help businesses and communities secure cleaner, more predictable power.',
+          'RBLS HOLDINGS is exploring opportunities to participate in renewable energy through investment, partnership, or development, where projects are technically sound, commercially viable, and compliant with regulatory requirements.',
+        ],
+        areas: [
+          'Utility-scale and commercial solar power projects',
+          'Rooftop solar for commercial and industrial facilities',
+          'Other renewable power generation',
+          'Energy efficiency and energy management solutions',
+          'Supporting infrastructure, such as energy storage and grid connection',
+        ],
+        approach:
+          'Renewable energy projects depend on resource quality, land and grid access, power offtake arrangements, and regulatory approvals. We expect to work with experienced developers, engineers, and operators, and to assess technical, environmental, and commercial factors before considering any commitment.',
+        note: 'RBLS HOLDINGS does not currently own or operate any solar farm or renewable energy facility, has not completed any renewable energy project, and does not hold any renewable energy service contract, permit, or licence. Any project would be subject to due diligence and to the approvals required by the Department of Energy, the Energy Regulatory Commission where applicable, environmental regulators, and local authorities.',
       },
       'workforce-solutions': {
         name: 'Workforce Solutions',
@@ -484,6 +505,7 @@ export const en = {
         'General Business Inquiry': 'General business inquiry',
         'Investment or Strategic Partnership': 'Investment or strategic partnership',
         'Energy & Infrastructure': 'Energy & infrastructure',
+        'Renewable Energy & Solar': 'Renewable energy & solar',
         'Workforce Solutions': 'Workforce solutions',
         'Trading & Supply Chain': 'Trading & supply chain',
         'Real Estate': 'Real estate',

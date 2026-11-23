@@ -4,6 +4,7 @@
  */
 export const SECTOR_SLUGS = [
   'energy-infrastructure',
+  'renewable-energy-solar',
   'workforce-solutions',
   'trading-supply-chain',
   'real-estate',

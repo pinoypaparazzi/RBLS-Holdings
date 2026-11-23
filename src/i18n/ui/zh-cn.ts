@@ -79,7 +79,7 @@ export const zhCN: Dict = {
     introLink: '了解 RBLS HOLDINGS',
     sectorsEyebrow: '业务领域',
     sectorsTitle: '我们拟重点发展的领域',
-    sectorsLead: 'RBLS HOLDINGS 正在五个领域探索发展机会。每个领域均为正在规划中的重点方向，而非现有业务。',
+    sectorsLead: 'RBLS HOLDINGS 正在六个领域探索发展机会。每个领域均为正在规划中的重点方向，而非现有业务。',
     principlesEyebrow: '我们的理念',
     principlesTitle: '指导我们决策的原则',
     principles: [
@@ -221,10 +221,10 @@ export const zhCN: Dict = {
   sectors: {
     metaTitle: '业务领域',
     metaDescription:
-      'RBLS HOLDINGS 拟发展的业务领域：能源与基础设施、人力资源解决方案、贸易与供应链、房地产及其他投资。',
+      'RBLS HOLDINGS 拟发展的业务领域：能源与基础设施、可再生能源与太阳能、人力资源解决方案、贸易与供应链、房地产及其他投资。',
     eyebrow: '业务领域',
     heading: '业务领域',
-    lead: 'RBLS HOLDINGS 拟重点发展五个领域。以下页面介绍公司正在探索的机会类型，并不代表现有业务、资产或牌照。',
+    lead: 'RBLS HOLDINGS 拟重点发展六个领域。以下页面介绍公司正在探索的机会类型，并不代表现有业务、资产或牌照。',
     areasLabel: '关注方向',
     approachLabel: '我们的方式',
     noteLabel: '请注意',
@@ -251,6 +251,26 @@ export const zhCN: Dict = {
         approach:
           '能源基础设施投资规模大、使用周期长且受到严格监管。我们预计将与经验丰富的技术和运营合作伙伴合作，并在考虑任何承诺之前，评估安全、环境影响、审批许可及长期需求。',
         note: 'RBLS HOLDINGS 目前并未拥有或运营任何油库、仓储码头、炼油厂或其他能源设施。任何项目均须经过尽职调查，并取得菲律宾能源部、环境监管机构及地方政府所要求的许可和批准。',
+      },
+      'renewable-energy-solar': {
+        name: '可再生能源与太阳能',
+        short: '探索太阳能、可再生能源发电、能效提升及相关可持续基础设施方面的机会。',
+        metaDescription:
+          'RBLS HOLDINGS 正在探索菲律宾可再生能源领域的机会，包括太阳能发电、可再生能源发电、能效提升及可持续基础设施。',
+        intro: [
+          '菲律宾拥有丰富的太阳能资源，电力需求持续增长，国家政策也鼓励更多地使用可再生能源。太阳能及其他可再生能源技术能够帮助企业和社区获得更清洁、更可预期的电力。',
+          'RBLS HOLDINGS 正在探索通过投资、合作或开发等方式参与可再生能源领域的机会，前提是项目在技术上可靠、商业上可行，并符合监管要求。',
+        ],
+        areas: [
+          '公用事业规模及商业太阳能发电项目',
+          '工商业设施屋顶太阳能',
+          '其他可再生能源发电',
+          '能效提升及能源管理解决方案',
+          '储能、并网等配套基础设施',
+        ],
+        approach:
+          '可再生能源项目取决于资源条件、土地与电网接入、购电安排以及监管审批。我们预计将与经验丰富的开发商、工程师和运营商合作，并在考虑任何承诺之前评估技术、环境和商业因素。',
+        note: 'RBLS HOLDINGS 目前并未拥有或运营任何太阳能电站或可再生能源设施，未完成任何可再生能源项目，也未持有任何可再生能源服务合同、许可或牌照。任何项目均须经过尽职调查，并取得菲律宾能源部、能源监管委员会（如适用）、环境监管机构及地方政府所要求的批准。',
       },
       'workforce-solutions': {
         name: '人力资源解决方案',
@@ -401,6 +421,7 @@ export const zhCN: Dict = {
         'General Business Inquiry': '一般商务咨询',
         'Investment or Strategic Partnership': '投资或战略合作',
         'Energy & Infrastructure': '能源与基础设施',
+        'Renewable Energy & Solar': '可再生能源与太阳能',
         'Workforce Solutions': '人力资源解决方案',
         'Trading & Supply Chain': '贸易与供应链',
         'Real Estate': '房地产',

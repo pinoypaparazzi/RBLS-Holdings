@@ -62,7 +62,7 @@ const articles = (await getArticlesForLang(lang)).slice(0, 3);
         <h2>{h.sectorsTitle}</h2>
         <p>{h.sectorsLead}</p>
       </div>
-      <ul class="grid grid-3 sector-grid" role="list">
+      <ul class="grid grid-sectors sector-grid" role="list">
         {
           SECTOR_SLUGS.map((slug) => {
             const s = t.sectors.items[slug];

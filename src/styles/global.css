@@ -441,6 +441,28 @@ ol {
   grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
 }
 
+/*
+ * Sector cards: six cards balance as 3 x 2 on desktop, 2 x 3 on tablet and
+ * one column on mobile. Every row has the same height, so all cards match
+ * and the "Learn more" links line up along the bottom.
+ */
+.grid-sectors {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 40em) {
+  .grid-sectors {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+  }
+}
+
+@media (min-width: 64em) {
+  .grid-sectors {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
 ul.grid,
 ol.grid {
   list-style: none;

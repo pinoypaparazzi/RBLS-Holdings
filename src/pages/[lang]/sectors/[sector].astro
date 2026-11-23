@@ -18,6 +18,7 @@ const item = s.items[slug];
 // The English option value used by the contact form for this sector.
 const inquiryValueBySector: Record<SectorSlug, string> = {
   'energy-infrastructure': 'Energy & Infrastructure',
+  'renewable-energy-solar': 'Renewable Energy & Solar',
   'workforce-solutions': 'Workforce Solutions',
   'trading-supply-chain': 'Trading & Supply Chain',
   'real-estate': 'Real Estate',
@@ -30,7 +31,6 @@ const breadcrumbs = [
   { label: item.name },
 ];
 
-const others = SECTOR_SLUGS.filter((other) => other !== slug);
 const contactHref = `${localePath(lang, '/contact/')}?type=${encodeURIComponent(inquiryValueBySector[slug])}#inquiry`;
 ---
 
@@ -69,12 +69,17 @@ const contactHref = `${localePath(lang, '/contact/')}?type=${encodeURIComponent(
 
   <section class="section section-surface">
     <div class="container">
-      <h2>{s.otherSectors}</h2>
-      <ul class="grid grid-2 other-sectors" role="list">
+      <h2>{t.nav.sectors}</h2>
+      <!-- All six sectors (balanced grid); the current one is marked. -->
+      <ul class="grid grid-sectors other-sectors" role="list">
         {
-          others.map((other) => (
+          SECTOR_SLUGS.map((other) => (
             <li>
-              <a class="card card-link other-card" href={localePath(lang, `/sectors/${other}/`)}>
+              <a
+                class:list={['card', 'card-link', 'other-card', { 'is-current': other === slug }]}
+                href={localePath(lang, `/sectors/${other}/`)}
+                aria-current={other === slug ? 'page' : undefined}
+              >
                 <SectorIcon name={other} class="card-icon" />
                 <div>
                   <h3>{s.items[other].name}</h3>
@@ -151,6 +156,12 @@ const contactHref = `${localePath(lang, '/contact/')}?type=${encodeURIComponent(
   .other-card :global(.card-icon) {
     flex-shrink: 0;
     margin: 0;
+  }
+
+  .other-card.is-current {
+    background: var(--color-ivory);
+    border-color: var(--color-gold);
+    box-shadow: inset 0 0 0 1px var(--color-gold);
   }
 
   .other-card p {

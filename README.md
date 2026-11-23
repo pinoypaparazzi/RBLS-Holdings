@@ -18,7 +18,7 @@ laid out right to left.
 | Home | `/en/` | Hero, introduction, sectors, principles, partnerships, chairman link, insights, call to action |
 | About us | `/en/about/` | Includes a "Current status" section saying SEC registration is pending |
 | Message from the Chairman | `/en/chairman/` | **Draft**, shown with a "Draft for review" notice. No portrait. |
-| Business sectors | `/en/sectors/` + 5 sector pages | Each sector page has a clear "Please note" disclaimer |
+| Business sectors | `/en/sectors/` + 6 sector pages | Each sector page has a clear "Please note" disclaimer |
 | Corporate identity | `/en/corporate-identity/` | Name, emblem, tagline, colour palette |
 | Mission & vision | `/en/mission-vision/` | Shown as **proposed** statements |
 | Insights | `/en/insights/` + articles | 4 general articles, English only (see below) |
@@ -213,7 +213,8 @@ then set `REVIEW.translationsReviewed` to `true`.
 - [ ] Have a lawyer review the sector wording, especially:
   - workforce: Department of Migrant Workers (DMW) and Department of
     Labor and Employment (DOLE) licensing
-  - energy: Department of Energy (DOE) rules
+  - energy and renewable energy: Department of Energy (DOE) and Energy
+    Regulatory Commission (ERC) rules
   - "Other Investments": SEC rules on soliciting investment
 - [ ] Have a professional translator review the Chinese and Arabic text.
 - [ ] Review the four articles for accuracy, and decide on publication
