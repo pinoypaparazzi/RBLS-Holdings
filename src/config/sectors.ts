@@ -8,6 +8,8 @@ export const SECTOR_SLUGS = [
   'workforce-solutions',
   'trading-supply-chain',
   'real-estate',
+  'manufacturing',
+  'digital-banking',
   'other-investments',
 ] as const;
 

@@ -81,7 +81,7 @@ export const zhCN: Dict = {
     introLink: '了解 RBLS HOLDINGS',
     sectorsEyebrow: '业务领域',
     sectorsTitle: '我们拟重点发展的领域',
-    sectorsLead: 'RBLS HOLDINGS 正在六个领域探索发展机会。每个领域均为正在规划中的重点方向，而非现有业务。',
+    sectorsLead: 'RBLS HOLDINGS 正在八个领域探索发展机会。每个领域均为正在规划中的重点方向，而非现有业务。',
     principlesEyebrow: '我们的理念',
     principlesTitle: '指导我们决策的原则',
     principles: [
@@ -256,7 +256,7 @@ export const zhCN: Dict = {
       'RBLS HOLDINGS 拟发展的业务领域：能源与基础设施、可再生能源与太阳能、人力资源解决方案、贸易与供应链、房地产及其他投资。',
     eyebrow: '业务领域',
     heading: '业务领域',
-    lead: 'RBLS HOLDINGS 拟重点发展六个领域。以下页面介绍公司正在探索的机会类型，并不代表现有业务、资产或牌照。',
+    lead: 'RBLS HOLDINGS 拟重点发展八个领域。以下页面介绍公司正在探索的机会类型，并不代表现有业务、资产或牌照。',
     areasLabel: '关注方向',
     approachLabel: '我们的方式',
     noteLabel: '请注意',
@@ -353,6 +353,32 @@ export const zhCN: Dict = {
         approach:
           '我们将从地段、产权及法律状况、市场需求和长期基本面等方面评估物业机会，并与合格的专业人士合作开展估值、尽职调查和开发工作。',
         note: 'RBLS HOLDINGS 目前并未持有任何物业或物业组合，也未通过本网站出售或出租任何物业。',
+      },
+      'manufacturing': {
+        name: '制造业',
+        short: '探索制造、加工及轻工业领域的机会，包括与成熟运营商开展合作。',
+        metaDescription: 'RBLS HOLDINGS 正在探索菲律宾的制造、加工及轻工业机会，包括与成熟运营商开展合作。',
+        intro: [
+          '制造业能够创造就业、提升原材料附加值并增强供应链。不断增长的国内市场以及菲律宾在亚洲的地理位置，使本地生产成为经济的重要组成部分。',
+          'RBLS HOLDINGS 正在探索通过投资或合作参与制造业的机会，前提是相关业务管理良好、具备商业可行性，并符合安全及环境要求。',
+        ],
+        areas: ['轻工制造与组装', '提升本地原材料附加值的加工业务', '与成熟制造商开展合作', '支持我们拟开展的贸易与供应链业务的生产活动'],
+        approach:
+          '制造业取决于稳定的供应、熟练的人员、可靠的设备和持续的需求。我们预计将与经验丰富的运营商合作，并在作出任何承诺之前，评估技术、安全、环境及商业等因素。',
+        note: 'RBLS HOLDINGS 目前并未拥有或运营任何工厂或制造设施，也未生产或销售任何制成品。任何项目均须经过尽职调查，并取得相关国家及地方主管部门要求的许可和批准。',
+      },
+      'digital-banking': {
+        name: '数字银行',
+        short: '在菲律宾监管框架内，探索数字银行及金融科技领域的机会。',
+        metaDescription: 'RBLS HOLDINGS 正在探索菲律宾的数字银行及金融科技机会，并遵守菲律宾中央银行（Bangko Sentral ng Pilipinas）的相关要求。',
+        intro: [
+          '数字金融服务正在改变菲律宾人储蓄、支付和借贷的方式。移动及线上渠道能够为更多个人和企业，包括传统网点未能覆盖的人群，提供便捷、实惠的金融服务。',
+          'RBLS HOLDINGS 正在探索如何参与数字银行及金融科技领域，包括与持牌机构开展合作，并以监管合规和保护客户为首要原则。',
+        ],
+        areas: ['与持牌银行及金融机构开展合作', '支持数字支付和普惠金融的金融科技', '为持牌金融机构提供技术与服务', '在获得监管批准的前提下，持有数字金融服务领域的战略权益'],
+        approach:
+          '为保护存款人和消费者，菲律宾对银行及支付业务实行严格监管。该领域的任何活动都将以取得所需牌照和批准、健全的公司治理、数据保护及严格的安全措施为基础。',
+        note: 'RBLS HOLDINGS 并非银行，也未持有菲律宾中央银行颁发的银行、数字银行、电子货币或支付牌照。公司不吸收存款、不开立账户、不发放贷款、不处理支付，本网站亦不提供任何金融产品或服务。',
       },
       'other-investments': {
         name: '其他投资',
@@ -458,6 +484,8 @@ export const zhCN: Dict = {
         'Workforce Solutions': '人力资源解决方案',
         'Trading & Supply Chain': '贸易与供应链',
         'Real Estate': '房地产',
+        Manufacturing: '制造业',
+        'Digital Banking': '数字银行',
         'Media or Other Inquiry': '媒体或其他咨询',
       },
     },

@@ -88,7 +88,7 @@ export const en = {
     sectorsEyebrow: 'Business sectors',
     sectorsTitle: 'Our intended areas of focus',
     sectorsLead:
-      'RBLS HOLDINGS is exploring opportunities in six areas. Each is an intended focus under development, not an existing operation.',
+      'RBLS HOLDINGS is exploring opportunities in eight areas. Each is an intended focus under development, not an existing operation.',
     principlesEyebrow: 'Our approach',
     principlesTitle: 'Principles that guide our decisions',
     principles: [
@@ -316,7 +316,7 @@ export const en = {
       'The intended business sectors of RBLS HOLDINGS: energy and infrastructure, renewable energy and solar, workforce solutions, trading and supply chain, real estate, and other investments.',
     eyebrow: 'Business sectors',
     heading: 'Business Sectors',
-    lead: 'RBLS HOLDINGS intends to focus on six areas. The pages below describe the kinds of opportunities the company is exploring. They do not describe existing operations, assets, or licences.',
+    lead: 'RBLS HOLDINGS intends to focus on eight areas. The pages below describe the kinds of opportunities the company is exploring. They do not describe existing operations, assets, or licences.',
     areasLabel: 'Areas of interest',
     approachLabel: 'Our approach',
     noteLabel: 'Please note',
@@ -428,6 +428,46 @@ export const en = {
         approach:
           'We intend to evaluate property opportunities on location, title and legal standing, demand, and long-term fundamentals, and to work with qualified professionals on valuation, due diligence, and development.',
         note: 'RBLS HOLDINGS does not currently own property or have a property portfolio, and it is not offering any property for sale or lease through this website.',
+      },
+      'manufacturing': {
+        name: 'Manufacturing',
+        short:
+          'Exploring manufacturing, processing, and light-industrial opportunities, including through partnerships with established operators.',
+        metaDescription:
+          'RBLS HOLDINGS is exploring manufacturing, processing, and light-industrial opportunities in the Philippines, including partnerships with established operators.',
+        intro: [
+          'Manufacturing creates jobs, adds value to raw materials, and strengthens supply chains. A growing domestic market and the Philippines’ location in Asia make local production an important part of the economy.',
+          'RBLS HOLDINGS is exploring opportunities to participate in manufacturing through investment or partnership, where operations are well run, commercially viable, and compliant with safety and environmental requirements.',
+        ],
+        areas: [
+          'Light manufacturing and assembly',
+          'Processing that adds value to local raw materials',
+          'Partnerships with established manufacturers',
+          'Production that supports our intended trading and supply-chain activities',
+        ],
+        approach:
+          'Manufacturing depends on reliable supply, skilled people, sound equipment, and steady demand. We expect to work with experienced operators and to assess technical, safety, environmental, and commercial factors before considering any commitment.',
+        note: 'RBLS HOLDINGS does not currently own or operate any factory or manufacturing facility, and it does not currently produce or sell any manufactured products. Any project would be subject to due diligence and to the permits and approvals required by the relevant national and local authorities.',
+      },
+      'digital-banking': {
+        name: 'Digital Banking',
+        short:
+          'Exploring opportunities in digital banking and financial technology, within the Philippine regulatory framework.',
+        metaDescription:
+          'RBLS HOLDINGS is exploring digital banking and financial technology opportunities in the Philippines, working within the requirements of the Bangko Sentral ng Pilipinas.',
+        intro: [
+          'Digital financial services are changing how Filipinos save, pay, and borrow. Mobile and online channels can bring convenient, affordable financial services to more people and businesses, including those that traditional branches have not reached.',
+          'RBLS HOLDINGS is exploring how it could take part in digital banking and financial technology, including through partnerships with duly licensed institutions, in a way that puts regulatory compliance and the protection of customers first.',
+        ],
+        areas: [
+          'Partnerships with duly licensed banks and financial institutions',
+          'Financial technology that supports digital payments and financial inclusion',
+          'Technology and services for licensed financial institutions',
+          'Strategic interests in digital financial services, subject to regulatory approval',
+        ],
+        approach:
+          'Banking and payments are closely regulated in the Philippines to protect depositors and consumers. Any activity in this area would be structured around the required licences and approvals, sound governance, data protection, and strong security.',
+        note: 'RBLS HOLDINGS is not a bank and does not hold a banking, digital banking, electronic money, or payment licence from the Bangko Sentral ng Pilipinas. It does not accept deposits, open accounts, make loans, or process payments, and this website does not offer any financial product or service.',
       },
       'other-investments': {
         name: 'Other Investments',
@@ -545,6 +585,8 @@ export const en = {
         'Workforce Solutions': 'Workforce solutions',
         'Trading & Supply Chain': 'Trading & supply chain',
         'Real Estate': 'Real estate',
+        Manufacturing: 'Manufacturing',
+        'Digital Banking': 'Digital banking',
         'Media or Other Inquiry': 'Media or other inquiry',
       },
     },

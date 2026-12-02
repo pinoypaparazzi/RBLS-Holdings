@@ -23,6 +23,8 @@ const inquiryValueBySector: Record<SectorSlug, string> = {
   'workforce-solutions': 'Workforce Solutions',
   'trading-supply-chain': 'Trading & Supply Chain',
   'real-estate': 'Real Estate',
+  manufacturing: 'Manufacturing',
+  'digital-banking': 'Digital Banking',
   'other-investments': 'Investment or Strategic Partnership',
 };
 
@@ -71,7 +73,7 @@ const contactHref = `${localePath(lang, '/contact/')}?type=${encodeURIComponent(
   <section class="section section-surface">
     <div class="container">
       <h2>{t.nav.sectors}</h2>
-      <!-- All six sectors (balanced grid); the current one is marked. -->
+      <!-- All sectors (balanced grid); the current one is marked. -->
       <ul class="grid grid-sectors other-sectors" role="list">
         {
           SECTOR_SLUGS.map((other) => (

@@ -80,6 +80,29 @@ const { name, class: className } = Astro.props;
     )
   }
   {
+    name === 'manufacturing' && (
+      <>
+        <path d="M6 41V22l9 5v-5l9 5v-5l9 5V10h7v31" />
+        <path d="M33 16h7" />
+        <rect x="11" y="32" width="5" height="5" />
+        <rect x="21" y="32" width="5" height="5" />
+        <path d="M4 41h40" />
+      </>
+    )
+  }
+  {
+    name === 'digital-banking' && (
+      <>
+        <rect x="14" y="5" width="20" height="36" rx="3" />
+        <path d="M21 9h6" />
+        <path d="M18 23l6-4 6 4" />
+        <path d="M19 24v6M24 24v6M29 24v6" />
+        <path d="M18 31h12" />
+        <circle cx="24" cy="36.5" r="1" />
+      </>
+    )
+  }
+  {
     name === 'other-investments' && (
       <>
         <circle cx="24" cy="24" r="16" />

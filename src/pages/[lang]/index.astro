@@ -1,7 +1,7 @@
 ---
 /**
  * Home page: editorial layout following the approved reference design.
- * Hero (four-panel panorama) → six-sector strip → three-column introduction
+ * Hero (four-panel panorama) → sector strip → three-column introduction
  * → Mission & Vision with latest insight → "Partner With Us" strip.
  * All photos come from src/config/images.ts (placeholders for now).
  */
@@ -70,7 +70,7 @@ const identityIcons: IconName[] = ['integrity', 'partnership', 'growth', 'people
     </div>
   </section>
 
-  <!-- ========== Six-sector strip ========== -->
+  <!-- ========== Sector strip ========== -->
   <nav class="sector-strip" aria-label={l.sectorsLabel}>
     <ul class="container strip-list">
       {
@@ -372,7 +372,7 @@ const identityIcons: IconName[] = ['integrity', 'partnership', 'growth', 'people
 
   .strip-list {
     display: grid;
-    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-columns: repeat(8, minmax(0, 1fr));
     list-style: none;
     margin-block: 0;
   }
@@ -425,14 +425,14 @@ const identityIcons: IconName[] = ['integrity', 'partnership', 'growth', 'people
 
   @media (max-width: 63.99em) {
     .strip-list {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .strip-list li:nth-child(n + 4) {
+    .strip-list li:nth-child(n + 5) {
       border-top: 1px solid var(--color-border-dark);
     }
 
-    .strip-list li:nth-child(4) {
+    .strip-list li:nth-child(5) {
       border-inline-start: 0;
     }
   }

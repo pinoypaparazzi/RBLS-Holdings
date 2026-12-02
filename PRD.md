@@ -33,12 +33,13 @@ checklist.
 - Headline: "Building Value. Connecting Opportunities."
 - Tagline from the emblem: INVESTMENT • ENERGY • PEOPLE • TRADE • REAL
   ESTATE.
-- Intended sectors (six, added 2026-11-24: Renewable Energy & Solar):
+- Intended sectors (eight; added 2026-11-24: Renewable Energy & Solar;
+  added 2026-12-02 at the owner's request: Manufacturing, Digital Banking):
   Energy & Infrastructure, Renewable Energy & Solar, Workforce Solutions,
-  Trading & Supply Chain, Real Estate, Other Investments. All are
-  intended, not existing, activities.
+  Trading & Supply Chain, Real Estate, Manufacturing, Digital Banking,
+  Other Investments. All are intended, not existing, activities.
 - Pages:
-  - Home, About, Chairman's Message, Business Sectors (plus 6 sector
+  - Home, About, Chairman's Message, Business Sectors (plus 8 sector
     pages), Corporate Identity, Mission & Vision (proposed), Insights,
     Contact, Privacy Policy, 404.
 - Languages: English (default), Simplified Chinese (`/zh-cn/`), Arabic

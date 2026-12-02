@@ -85,6 +85,8 @@ export const SECTOR_IMAGES: Record<SectorSlug, ImageKey> = {
   'workforce-solutions': 'workforceTeam',
   'trading-supply-chain': 'portDusk',
   'real-estate': 'realEstateAerial',
+  manufacturing: 'engineerPlant',
+  'digital-banking': 'towerFacade',
   'other-investments': 'meeting',
 };
 
